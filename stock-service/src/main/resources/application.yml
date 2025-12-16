@@ -1,20 +1,22 @@
-
 server:
-    port: 8081
+    port: 8082  # bounty-task 端口
 
 spring:
     application:
-        name: stock-service
+        name: bounty-task  # 服务名称
     cloud:
         nacos:
             discovery:
                 server-addr: localhost:8848
                 username: nacos
                 password: 123456
+        sentinel:
+            transport:
+                dashboard: localhost:8080  # Sentinel 控制台地址
+                port: 8719
     datasource:
         driver-class-name: com.mysql.cj.jdbc.Driver
-        # 注意：如果你是在 IDEA 运行 Java，连 Docker 里的 MySQL，用 localhost 即可
-        url: jdbc:mysql://localhost:3307/seata_demo?useUnicode=true&characterEncoding=utf-8&useSSL=false
+        url: jdbc:mysql://localhost:3307/bounty_db?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
         username: root
         password: root
     data:
@@ -22,35 +24,55 @@ spring:
             host: localhost
             port: 6379
             database: 0
-            # 下面这个 lettuce 配置是配合 commons-pool2 用的，建议加上，不加也能跑
             lettuce:
                 pool:
                     max-active: 8
                     max-wait: -1ms
                     max-idle: 8
                     min-idle: 0
-    # MyBatis Plus 配置 (打印 SQL 日志，方便调试)
+    servlet:
+        multipart:
+            max-file-size: 10MB
+            max-request-size: 10MB
+
+# MyBatis Plus 配置
 mybatis-plus:
     configuration:
         log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+        map-underscore-to-camel-case: true
 
+# Seata 分布式事务配置
 seata:
     enabled: true
     application-id: ${spring.application.name}
-    tx-service-group: default_tx_group # 事务组名称
+    tx-service-group: default_tx_group
     service:
         vgroup-mapping:
-            default_tx_group: default # 映射到 default 集群
+            default_tx_group: default
         grouplist:
-            default: localhost:8091 # 指挥官的地址
+            default: localhost:8091
 
-
+# RocketMQ 配置
 rocketmq:
     name-server: 127.0.0.1:9876
+    producer:
+        group: bounty-task-producer
 
-# ★★★ MinIO 自定义配置 ★★★
+# MinIO 配置（文件存储）
 minio:
-    endpoint: http://localhost:9000  # 注意：这是 API 端口，不是控制台的 9001
-    access-key: minioadmin           # 你 Docker Compose 里写的账号
-    secret-key: minioadmin           # 你 Docker Compose 里写的密码
-    bucket-name: bounty              # 你刚才在网页上建的桶名字
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket-name: bounty
+
+# OpenFeign 配置
+feign:
+    sentinel:
+        enabled: true  # 启用 Sentinel 熔断
+
+# Sa-Token 配置（与其他服务共享 Redis Session）
+sa-token:
+    token-name: satoken
+    timeout: 86400
+    is-concurrent: true
+    is-print: false

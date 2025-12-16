@@ -1,38 +1,78 @@
 package com.lin.gatewayservice.config;
 
-
 import cn.dev33.satoken.reactor.filter.SaReactorFilter;
 import cn.dev33.satoken.router.SaRouter;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
-import org.springframework.beans.factory.annotation.Configurable;
+import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.Ordered;
+import org.springframework.http.server.reactive.ServerHttpRequest;
+import reactor.core.publisher.Mono;
 
+/**
+ * Uni-Bounty 网关 Sa-Token 鉴权配置
+ */
 @Configuration
 public class SaTokenConfigure {
+
+    /**
+     * 全局过滤器：将登录用户ID传递给下游服务
+     */
+    @Bean
+    public GlobalFilter userIdGlobalFilter() {
+        return (exchange, chain) -> {
+            // 如果用户已登录，将 userId 添加到请求头
+            if (StpUtil.isLogin()) {
+                String userId = StpUtil.getLoginIdAsString();
+                ServerHttpRequest request = exchange.getRequest().mutate()
+                        .header("X-User-Id", userId)
+                        .build();
+                return chain.filter(exchange.mutate().request(request).build());
+            }
+            return chain.filter(exchange);
+        };
+    }
+    
     @Bean
     public SaReactorFilter getSaReactorFilter() {
-        System.out.println("---------- 1. Sa-Token 配置类已被加载 ----------"); // 启动时打印
+        System.out.println("========================================");
+        System.out.println("   🔐 Sa-Token 鉴权配置已加载");
+        System.out.println("========================================");
 
         return new SaReactorFilter()
                 // 拦截所有路由
                 .addInclude("/**")
 
+                // 排除不需要鉴权的路由
+                .addExclude("/user/login", "/user/register")
+
                 // 鉴权方法
                 .setAuth(obj -> {
-                    System.out.println("---------- 2. 请求进入拦截器 ----------"); // 每次请求打印
+                    // ============ 需要登录才能访问的路由 ============
+                    
+                    // 任务相关（除了查看列表和详情）
+                    SaRouter.match("/task/publish", r -> StpUtil.checkLogin());
+                    SaRouter.match("/task/*/grab", r -> StpUtil.checkLogin());
+                    SaRouter.match("/task/*/submit", r -> StpUtil.checkLogin());
+                    SaRouter.match("/task/*/confirm", r -> StpUtil.checkLogin());
+                    SaRouter.match("/task/*/cancel", r -> StpUtil.checkLogin());
+                    SaRouter.match("/task/*/uploadImage", r -> StpUtil.checkLogin());
+                    SaRouter.match("/task/my/**", r -> StpUtil.checkLogin());
 
-                    SaRouter.match("/order/**", r -> {
-                        System.out.println("---------- 3. 匹配到 /order 路径，准备检查登录 ----------");
-                        StpUtil.checkLogin();
-                    });
+                    // 钱包相关（全部需要登录）
+                    SaRouter.match("/wallet/**", r -> StpUtil.checkLogin());
+
+                    // 用户信息（除了登录注册）
+                    SaRouter.match("/user/info", r -> StpUtil.checkLogin());
+                    SaRouter.match("/user/logout", r -> StpUtil.checkLogin());
                 })
 
                 // 异常处理方法
                 .setError(e -> {
-                    System.out.println("---------- 4. 拦截成功，发生异常: " + e.getMessage());
-                    return SaResult.error(e.getMessage());
+                    System.out.println("🚫 鉴权失败: " + e.getMessage());
+                    return SaResult.error("未登录或登录已过期，请重新登录").setCode(401);
                 });
     }
 }
