@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: order-service
+  cloud:
+    nacos:
+      # 1. 配置中心 (Config)
+      config:
+        server-addr: localhost:8848
+        file-extension: yml
+        # ★★★ 重点：这里必须也要写账号密码！★★★
+        username: nacos
+        password: 123456
+    sentinel:
+      transport:
+        # 控制台地址
+        dashboard: localhost:8858
+        # 这是一个坑：指定客户端监控端口，防止端口冲突
+        client-ip: 10.40.93.248
+        port: 8719
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 记得改成 3308，并加上那个救命参数
+    url: jdbc:mysql://localhost:3307/seata_demo?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+
+  # MyBatis Plus 日志
+  mybatis-plus:
+    configuration:
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+rocketmq:
+  name-server: 127.0.0.1:9876 # 指向本地 Docker 的 Namesrv
+  producer:
+    group: order-group # 生产者组名
+    send-message-timeout: 3000 # 发送超时时间

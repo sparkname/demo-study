@@ -1,0 +1,52 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+
+# 忽略 MySQL 的数据挂载目录
+mysql-docker/data/
+mysql-docker/logs/
+mysql-docker/conf/
+
+# 忽略 RocketMQ 的数据和日志 (如果你启动了 RocketMQ，它也会生成类似文件)
+rocketmq-docker/data/
+rocketmq-docker/logs/
+rocketmq-docker/store/
+
+# 忽略所有 IDE 和系统生成文件
+.idea/
+*.iml
+.DS_Store
+
+# 忽略 Maven 编译目录
+target/

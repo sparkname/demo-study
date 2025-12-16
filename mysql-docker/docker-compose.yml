@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0  # 指定 MySQL 8.0 版本
+    container_name: mysql-service
+    ports:
+      - "3307:3306"   # 映射端口：电脑的3306 -> 容器的3306
+    environment:
+      MYSQL_ROOT_PASSWORD: root  # 设置 root 用户密码为 root
+      TZ: Asia/Shanghai          # 设置时区，防止时间不对
+    volumes:
+      # 1. 数据持久化：把数据库文件存在当前目录下的 data 文件夹里，防止删容器丢失数据
+      - ./data:/var/lib/mysql
+
+      # 2. ★★★ 核心魔法：自动执行 SQL ★★★
+      # 将本地的 init.sql 映射到容器的初始化目录。
+      # MySQL 容器第一次启动时，会自动执行这个目录下所有的 .sql 文件
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+
+
+  # ★★★ 新增：Seata Server ★★★
+  seata:
+    image: seataio/seata-server:2.0.0
+    container_name: seata-server
+    ports:
+      - "8091:8091" # 控制台端口
+      - "7091:7091" # 服务端口
+    environment:
+      - SEATA_IP=10.40.93.248    # ⚠️⚠️⚠️ 必须改成你的本机局域网IP (和 Sentinel 那里填的一样)
+    volumes:
+      - ./seata-config:/root/seata-config # 映射配置，为了简单我们暂时用默认内存模式

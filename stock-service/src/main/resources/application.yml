@@ -1,0 +1,56 @@
+
+server:
+    port: 8081
+
+spring:
+    application:
+        name: stock-service
+    cloud:
+        nacos:
+            discovery:
+                server-addr: localhost:8848
+                username: nacos
+                password: 123456
+    datasource:
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        # 注意：如果你是在 IDEA 运行 Java，连 Docker 里的 MySQL，用 localhost 即可
+        url: jdbc:mysql://localhost:3307/seata_demo?useUnicode=true&characterEncoding=utf-8&useSSL=false
+        username: root
+        password: root
+    data:
+        redis:
+            host: localhost
+            port: 6379
+            database: 0
+            # 下面这个 lettuce 配置是配合 commons-pool2 用的，建议加上，不加也能跑
+            lettuce:
+                pool:
+                    max-active: 8
+                    max-wait: -1ms
+                    max-idle: 8
+                    min-idle: 0
+    # MyBatis Plus 配置 (打印 SQL 日志，方便调试)
+mybatis-plus:
+    configuration:
+        log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+seata:
+    enabled: true
+    application-id: ${spring.application.name}
+    tx-service-group: default_tx_group # 事务组名称
+    service:
+        vgroup-mapping:
+            default_tx_group: default # 映射到 default 集群
+        grouplist:
+            default: localhost:8091 # 指挥官的地址
+
+
+rocketmq:
+    name-server: 127.0.0.1:9876
+
+# ★★★ MinIO 自定义配置 ★★★
+minio:
+    endpoint: http://localhost:9000  # 注意：这是 API 端口，不是控制台的 9001
+    access-key: minioadmin           # 你 Docker Compose 里写的账号
+    secret-key: minioadmin           # 你 Docker Compose 里写的密码
+    bucket-name: bounty              # 你刚才在网页上建的桶名字
