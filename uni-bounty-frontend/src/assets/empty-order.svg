@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#F5FAF5"/>
+  <g transform="translate(100,90)">
+    <rect x="-40" y="-35" width="80" height="60" rx="8" fill="#E8F5E9" stroke="#81C784" stroke-width="2"/>
+    <line x1="-25" y1="-15" x2="25" y2="-15" stroke="#A5D6A7" stroke-width="3"/>
+    <line x1="-25" y1="0" x2="15" y2="0" stroke="#A5D6A7" stroke-width="3"/>
+    <line x1="-25" y1="15" x2="5" y2="15" stroke="#A5D6A7" stroke-width="3"/>
+  </g>
+  <text x="100" y="165" text-anchor="middle" font-family="system-ui" font-size="14" fill="#66BB6A">暂无订单</text>
+  <text x="100" y="185" text-anchor="middle" font-family="system-ui" font-size="12" fill="#999">去任务大厅看看吧</text>
+</svg>

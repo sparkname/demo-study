@@ -1,0 +1,459 @@
+﻿[INFO] Error stacktraces are turned on.
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.lin:bounty-service:jar:0.0.1-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.springframework.boot:spring-boot-maven-plugin is missing. @ line 114, column 21
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -----------------------< com.lin:bounty-service >-----------------------
+[INFO] Building stock-service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ bounty-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ bounty-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 70 source files with javac [debug target 17] to target\classes
+[INFO] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/controller/MessageController.java: C:\Users\lin\Desktop\demo-study\stock-service\src\main\java\com\lin\stockservice\controller\MessageController.java使用了未经检查或不安全的操作。
+[INFO] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/controller/MessageController.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] -------------------------------------------------------------
+[WARNING] COMPILATION WARNING : 
+[INFO] -------------------------------------------------------------
+[WARNING] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/config/RedisConfig.java:[33,36] org.springframework.data.redis.serializer.Jackson2JsonRedisSerializer 中的 setObjectMapper(com.fasterxml.jackson.databind.ObjectMapper) 已过时, 且标记为待删除
+[INFO] 1 warning
+[INFO] -------------------------------------------------------------
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/AiFaq.java:[6,14] 程序包lombok不存在
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/AiFaq.java:[13,2] 找不到符号
+  符号: 类 Data
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CirclePost.java:[7,14] 程序包lombok不存在
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CirclePost.java:[14,2] 找不到符号
+  符号: 类 Data
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CircleComment.java:[7,14] 程序包lombok不存在
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CircleComment.java:[14,2] 找不到符号
+  符号: 类 Data
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CircleLike.java:[6,14] 程序包lombok不存在
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CircleLike.java:[13,2] 找不到符号
+  符号: 类 Data
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[193,51] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[196,44] 找不到符号
+  符号:   方法 getAnswer()
+  位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[197,46] 找不到符号
+  符号:   方法 getCategory()
+  位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[198,53] 找不到符号
+  符号:   方法 getQuestion()
+  位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[201,73] 找不到符号
+  符号:   方法 getCategory()
+  位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[204,25] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.lin.stockservice.entity.AiFaq的变量 faq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[204,51] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[205,45] 找不到符号
+  符号:   方法 getQuestion()
+  位置: 类型为com.lin.stockservice.entity.AiFaq的变量 faq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/controller/CircleController.java:[103,17] 找不到符号
+  符号:   方法 getTitle()
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/controller/CircleController.java:[103,44] 找不到符号
+  符号:   方法 getTitle()
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/controller/CircleController.java:[109,17] 找不到符号
+  符号:   方法 getType()
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/controller/CircleController.java:[109,43] 找不到符号
+  符号:   方法 getType()
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[66,33] 找不到符号
+  符号:   方法 getStatus()
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[72,31] 找不到符号
+  符号:   方法 getViewCount()
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[79,17] 找不到符号
+  符号:   方法 setIsLiked(boolean)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[81,17] 找不到符号
+  符号:   方法 setIsLiked(boolean)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[91,13] 找不到符号
+  符号:   方法 setUserId(java.lang.Long)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[92,13] 找不到符号
+  符号:   方法 setStatus(int)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[93,13] 找不到符号
+  符号:   方法 setViewCount(int)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[94,13] 找不到符号
+  符号:   方法 setLikeCount(int)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[95,13] 找不到符号
+  符号:   方法 setCommentCount(int)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[96,13] 找不到符号
+  符号:   方法 setIsTop(int)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[97,13] 找不到符号
+  符号:   方法 setCreateTime(java.time.LocalDateTime)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[98,13] 找不到符号
+  符号:   方法 setUpdateTime(java.time.LocalDateTime)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[108,42] 找不到符号
+  符号:   方法 getUserId()
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[112,19] 找不到符号
+  符号:   方法 setId(java.lang.Long)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 updateData
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[113,19] 找不到符号
+  符号:   方法 setUserId(java.lang.Long)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 updateData
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[114,19] 找不到符号
+  符号:   方法 setUpdateTime(java.time.LocalDateTime)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 updateData
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[123,42] 找不到符号
+  符号:   方法 getUserId()
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[127,17] 找不到符号
+  符号:   方法 setStatus(int)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[128,17] 找不到符号
+  符号:   方法 setUpdateTime(java.time.LocalDateTime)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[137,42] 找不到符号
+  符号:   方法 getUserId()
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[141,17] 找不到符号
+  符号:   方法 setStatus(int)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[142,17] 找不到符号
+  符号:   方法 setUpdateTime(java.time.LocalDateTime)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[163,17] 找不到符号
+  符号:   方法 setPostId(java.lang.Long)
+  位置: 类型为com.lin.stockservice.entity.CircleLike的变量 like
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[164,17] 找不到符号
+  符号:   方法 setUserId(java.lang.Long)
+  位置: 类型为com.lin.stockservice.entity.CircleLike的变量 like
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[165,17] 找不到符号
+  符号:   方法 setCreateTime(java.time.LocalDateTime)
+  位置: 类型为com.lin.stockservice.entity.CircleLike的变量 like
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[196,16] 找不到符号
+  符号:   方法 setPostId(java.lang.Long)
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[197,16] 找不到符号
+  符号:   方法 setUserId(java.lang.Long)
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[198,16] 找不到符号
+  符号:   方法 setContent(java.lang.String)
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[199,16] 找不到符号
+  符号:   方法 setParentId(java.lang.Long)
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[200,16] 找不到符号
+  符号:   方法 setReplyToUserId(java.lang.Long)
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[201,16] 找不到符号
+  符号:   方法 setCreateTime(java.time.LocalDateTime)
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[228,78] 找不到符号
+  符号:   方法 getUserId()
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[230,21] 找不到符号
+  符号:   方法 setAuthorName(java.lang.String)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[231,21] 找不到符号
+  符号:   方法 setAuthorAvatar(java.lang.String)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[234,43] 找不到符号
+  符号:   方法 getUserId()
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[235,17] 找不到符号
+  符号:   方法 setAuthorAvatar(<nulltype>)
+  位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[244,81] 找不到符号
+  符号:   方法 getUserId()
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[246,24] 找不到符号
+  符号:   方法 setAuthorName(java.lang.String)
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[247,24] 找不到符号
+  符号:   方法 setAuthorAvatar(java.lang.String)
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[250,24] 找不到符号
+  符号:   方法 getReplyToUserId()
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[251,90] 找不到符号
+  符号:   方法 getReplyToUserId()
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[253,28] 找不到符号
+  符号:   方法 setReplyToUserName(java.lang.String)
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[257,49] 找不到符号
+  符号:   方法 getUserId()
+  位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[INFO] 63 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.108 s
+[INFO] Finished at: 2026-01-08T21:35:08+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project bounty-service: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/AiFaq.java:[6,14] 程序包lombok不存在
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/AiFaq.java:[13,2] 找不到符号
+[ERROR]   符号: 类 Data
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CirclePost.java:[7,14] 程序包lombok不存在
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CirclePost.java:[14,2] 找不到符号
+[ERROR]   符号: 类 Data
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CircleComment.java:[7,14] 程序包lombok不存在
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CircleComment.java:[14,2] 找不到符号
+[ERROR]   符号: 类 Data
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CircleLike.java:[6,14] 程序包lombok不存在
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/entity/CircleLike.java:[13,2] 找不到符号
+[ERROR]   符号: 类 Data
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[193,51] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[196,44] 找不到符号
+[ERROR]   符号:   方法 getAnswer()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[197,46] 找不到符号
+[ERROR]   符号:   方法 getCategory()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[198,53] 找不到符号
+[ERROR]   符号:   方法 getQuestion()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[201,73] 找不到符号
+[ERROR]   符号:   方法 getCategory()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[204,25] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.AiFaq的变量 faq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[204,51] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.AiFaq的变量 matchedFaq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/AiService.java:[205,45] 找不到符号
+[ERROR]   符号:   方法 getQuestion()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.AiFaq的变量 faq
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/controller/CircleController.java:[103,17] 找不到符号
+[ERROR]   符号:   方法 getTitle()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/controller/CircleController.java:[103,44] 找不到符号
+[ERROR]   符号:   方法 getTitle()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/controller/CircleController.java:[109,17] 找不到符号
+[ERROR]   符号:   方法 getType()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/controller/CircleController.java:[109,43] 找不到符号
+[ERROR]   符号:   方法 getType()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[66,33] 找不到符号
+[ERROR]   符号:   方法 getStatus()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[72,31] 找不到符号
+[ERROR]   符号:   方法 getViewCount()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[79,17] 找不到符号
+[ERROR]   符号:   方法 setIsLiked(boolean)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[81,17] 找不到符号
+[ERROR]   符号:   方法 setIsLiked(boolean)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[91,13] 找不到符号
+[ERROR]   符号:   方法 setUserId(java.lang.Long)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[92,13] 找不到符号
+[ERROR]   符号:   方法 setStatus(int)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[93,13] 找不到符号
+[ERROR]   符号:   方法 setViewCount(int)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[94,13] 找不到符号
+[ERROR]   符号:   方法 setLikeCount(int)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[95,13] 找不到符号
+[ERROR]   符号:   方法 setCommentCount(int)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[96,13] 找不到符号
+[ERROR]   符号:   方法 setIsTop(int)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[97,13] 找不到符号
+[ERROR]   符号:   方法 setCreateTime(java.time.LocalDateTime)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[98,13] 找不到符号
+[ERROR]   符号:   方法 setUpdateTime(java.time.LocalDateTime)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[108,42] 找不到符号
+[ERROR]   符号:   方法 getUserId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[112,19] 找不到符号
+[ERROR]   符号:   方法 setId(java.lang.Long)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 updateData
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[113,19] 找不到符号
+[ERROR]   符号:   方法 setUserId(java.lang.Long)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 updateData
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[114,19] 找不到符号
+[ERROR]   符号:   方法 setUpdateTime(java.time.LocalDateTime)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 updateData
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[123,42] 找不到符号
+[ERROR]   符号:   方法 getUserId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[127,17] 找不到符号
+[ERROR]   符号:   方法 setStatus(int)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[128,17] 找不到符号
+[ERROR]   符号:   方法 setUpdateTime(java.time.LocalDateTime)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[137,42] 找不到符号
+[ERROR]   符号:   方法 getUserId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[141,17] 找不到符号
+[ERROR]   符号:   方法 setStatus(int)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[142,17] 找不到符号
+[ERROR]   符号:   方法 setUpdateTime(java.time.LocalDateTime)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 existing
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[163,17] 找不到符号
+[ERROR]   符号:   方法 setPostId(java.lang.Long)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleLike的变量 like
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[164,17] 找不到符号
+[ERROR]   符号:   方法 setUserId(java.lang.Long)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleLike的变量 like
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[165,17] 找不到符号
+[ERROR]   符号:   方法 setCreateTime(java.time.LocalDateTime)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleLike的变量 like
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[196,16] 找不到符号
+[ERROR]   符号:   方法 setPostId(java.lang.Long)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[197,16] 找不到符号
+[ERROR]   符号:   方法 setUserId(java.lang.Long)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[198,16] 找不到符号
+[ERROR]   符号:   方法 setContent(java.lang.String)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[199,16] 找不到符号
+[ERROR]   符号:   方法 setParentId(java.lang.Long)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[200,16] 找不到符号
+[ERROR]   符号:   方法 setReplyToUserId(java.lang.Long)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[201,16] 找不到符号
+[ERROR]   符号:   方法 setCreateTime(java.time.LocalDateTime)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[228,78] 找不到符号
+[ERROR]   符号:   方法 getUserId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[230,21] 找不到符号
+[ERROR]   符号:   方法 setAuthorName(java.lang.String)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[231,21] 找不到符号
+[ERROR]   符号:   方法 setAuthorAvatar(java.lang.String)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[234,43] 找不到符号
+[ERROR]   符号:   方法 getUserId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[235,17] 找不到符号
+[ERROR]   符号:   方法 setAuthorAvatar(<nulltype>)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CirclePost的变量 post
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[244,81] 找不到符号
+[ERROR]   符号:   方法 getUserId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[246,24] 找不到符号
+[ERROR]   符号:   方法 setAuthorName(java.lang.String)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[247,24] 找不到符号
+[ERROR]   符号:   方法 setAuthorAvatar(java.lang.String)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[250,24] 找不到符号
+[ERROR]   符号:   方法 getReplyToUserId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[251,90] 找不到符号
+[ERROR]   符号:   方法 getReplyToUserId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[253,28] 找不到符号
+[ERROR]   符号:   方法 setReplyToUserName(java.lang.String)
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] /C:/Users/lin/Desktop/demo-study/stock-service/src/main/java/com/lin/stockservice/service/CircleService.java:[257,49] 找不到符号
+[ERROR]   符号:   方法 getUserId()
+[ERROR]   位置: 类型为com.lin.stockservice.entity.CircleComment的变量 comment
+[ERROR] -> [Help 1]
+org.apache.maven.lifecycle.LifecycleExecutionException: Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project bounty-service: Compilation failure
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:333)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0 (Native Method)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke (NativeMethodAccessorImpl.java:77)
+    at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke (DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke (Method.java:569)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+Caused by: org.apache.maven.plugin.compiler.CompilationFailureException: Compilation failure
+    at org.apache.maven.plugin.compiler.AbstractCompilerMojo.execute (AbstractCompilerMojo.java:1309)
+    at org.apache.maven.plugin.compiler.CompilerMojo.execute (CompilerMojo.java:215)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0 (Native Method)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke (NativeMethodAccessorImpl.java:77)
+    at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke (DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke (Method.java:569)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+[ERROR] 
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

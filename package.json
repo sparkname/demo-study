@@ -1,0 +1,29 @@
+{
+  "name": "uni-bounty-api-test",
+  "version": "1.0.0",
+  "description": "Uni-Bounty API 自动化测试工具",
+  "main": "api-testing/scripts/api-test.js",
+  "scripts": {
+    "test": "node api-testing/scripts/api-test.js",
+    "test:dev": "node api-testing/scripts/api-test.js --env=dev",
+    "test:test": "node api-testing/scripts/api-test.js --env=test",
+    "test:prod": "node api-testing/scripts/api-test.js --env=prod",
+    "test:real": "node api-testing/scripts/api-test-real.js",
+    "test:full": "node api-testing/scripts/full-feature-test.js",
+    "test:verify": "node api-testing/scripts/feature-verify-with-existing-user.js",
+    "test:quick": "node api-testing/scripts/api-quick-verify.js",
+    "health": "node api-testing/scripts/api-health-check.js",
+    "health:real": "node api-testing/scripts/api-health-check-real.js"
+  },
+  "keywords": [
+    "api",
+    "test",
+    "automation"
+  ],
+  "author": "Uni-Bounty Team",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.2"
+  },
+  "devDependencies": {}
+}

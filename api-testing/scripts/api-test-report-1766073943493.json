@@ -1,0 +1,222 @@
+{
+  "environment": "dev",
+  "baseURL": "http://localhost:8080",
+  "timestamp": "2025-12-18T16:05:43.493Z",
+  "summary": {
+    "total": 26,
+    "passed": 16,
+    "failed": 4,
+    "skipped": 7,
+    "passRate": "61.54%"
+  },
+  "details": [
+    {
+      "name": "1.1 发送验证码",
+      "status": "SKIPPED",
+      "message": "后端未实现短信服务",
+      "timestamp": "2025-12-18T16:05:34.460Z"
+    },
+    {
+      "name": "1.2 用户登录",
+      "status": "PASSED",
+      "message": "登录成功",
+      "timestamp": "2025-12-18T16:05:35.170Z"
+    },
+    {
+      "name": "1.3 获取用户信息",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:35.730Z",
+      "url": "/user/profile",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "1.4 修改用户信息",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:36.299Z",
+      "url": "/user/profile",
+      "method": "PUT",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "2.1 获取任务列表（基础）",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:36.397Z",
+      "url": "/task/waiting",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "2.2 获取任务列表（筛选）",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:36.939Z",
+      "url": "/task/waiting",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "2.3 发布任务",
+      "status": "FAILED",
+      "timestamp": "2025-12-18T16:05:37.557Z",
+      "url": "/task/publish",
+      "method": "POST",
+      "expected": 200,
+      "actual": 500
+    },
+    {
+      "name": "2.5.1 接单账号登录",
+      "status": "SKIPPED",
+      "message": "简化测试流程",
+      "timestamp": "2025-12-18T16:05:38.584Z"
+    },
+    {
+      "name": "2.5.2 抢单",
+      "status": "SKIPPED",
+      "message": "简化测试流程",
+      "timestamp": "2025-12-18T16:05:38.584Z"
+    },
+    {
+      "name": "2.5.3 恢复原账号登录",
+      "status": "SKIPPED",
+      "message": "简化测试流程",
+      "timestamp": "2025-12-18T16:05:38.584Z"
+    },
+    {
+      "name": "3.1 获取我发布的订单",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:38.617Z",
+      "url": "/order/my",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "3.2 获取我接的订单",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:39.162Z",
+      "url": "/order/my",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "4.1 获取系统消息",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:39.741Z",
+      "url": "/message/list",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "4.2 获取任务消息",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:40.276Z",
+      "url": "/message/list",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "5.1 获取钱包信息",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:40.304Z",
+      "url": "/wallet/info",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "5.2 获取交易记录",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:40.852Z",
+      "url": "/wallet/transactions",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "6.1 搜索任务",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:40.894Z",
+      "url": "/search/task",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "6.2 获取热门搜索",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:41.424Z",
+      "url": "/search/hot",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "7.1 地理编码",
+      "status": "SKIPPED",
+      "message": "需要第三方地图API服务",
+      "timestamp": "2025-12-18T16:05:41.425Z"
+    },
+    {
+      "name": "7.2 逆地理编码",
+      "status": "SKIPPED",
+      "message": "需要第三方地图API服务",
+      "timestamp": "2025-12-18T16:05:41.425Z"
+    },
+    {
+      "name": "9.1 访问不存在的任务",
+      "status": "FAILED",
+      "message": "请求失败: 400 - Request failed with status code 400",
+      "timestamp": "2025-12-18T16:05:41.446Z",
+      "url": "/task/NONEXISTENT_TASK_ID",
+      "method": "GET",
+      "error": "Request failed with status code 400"
+    },
+    {
+      "name": "9.2 无效参数（缺少必需字段）",
+      "status": "FAILED",
+      "timestamp": "2025-12-18T16:05:41.987Z",
+      "url": "/task/publish",
+      "method": "POST",
+      "expected": 400,
+      "actual": 500
+    },
+    {
+      "name": "9.3 未授权访问",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T16:05:42.497Z",
+      "url": "/user/profile",
+      "method": "GET",
+      "responseTime": "N/A"
+    },
+    {
+      "name": "10.1 任务列表响应时间",
+      "status": "FAILED",
+      "message": "请求失败",
+      "timestamp": "2025-12-18T16:05:42.515Z"
+    },
+    {
+      "name": "10.2 用户信息响应时间",
+      "status": "PASSED",
+      "message": "20ms",
+      "timestamp": "2025-12-18T16:05:42.842Z",
+      "responseTime": 20,
+      "threshold": 1000
+    },
+    {
+      "name": "10.3 钱包信息响应时间",
+      "status": "PASSED",
+      "message": "29ms",
+      "timestamp": "2025-12-18T16:05:43.176Z",
+      "responseTime": 29,
+      "threshold": 1000
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+# API 测试配置文件
+# 修改此文件可以自定义测试环境和测试账号
+
+# ==================== 环境配置 ====================
+
+[environments]
+
+[environments.dev]
+name = "开发环境"
+baseURL = "http://localhost:8080/api"
+timeout = 10000
+
+[environments.test]
+name = "测试环境"
+baseURL = "http://test-api.unibounty.com/api"
+timeout = 10000
+
+[environments.prod]
+name = "生产环境"
+baseURL = "https://api.unibounty.com/api"
+timeout = 15000
+
+# ==================== 测试账号 ====================
+
+[accounts.normal]
+name = "普通用户"
+phone = "13800138001"
+code = "123456"
+description = "信誉分 98.5"
+
+[accounts.publisher]
+name = "高频发单者"
+phone = "13800138002"
+code = "123456"
+description = "已发布 100+ 任务"
+
+[accounts.receiver]
+name = "高频接单者"
+phone = "13800138003"
+code = "123456"
+description = "已接 200+ 任务"
+
+[accounts.lowCredit]
+name = "低信誉用户"
+phone = "13800138999"
+code = "123456"
+description = "信誉分 45.0 (测试风控)"
+
+# ==================== 测试数据 ====================
+
+[testData]
+
+[testData.task]
+title = "【测试任务】帮拿快递"
+description = "自动化测试任务，请勿接单"
+category = "EXPRESS"
+bounty = 5.00
+
+[testData.location]
+startPoint_name = "测试起点"
+startPoint_address = "测试地址1"
+startPoint_latitude = 39.9990
+startPoint_longitude = 116.3266
+
+endPoint_name = "测试终点"
+endPoint_address = "测试地址2"
+endPoint_latitude = 39.9995
+endPoint_longitude = 116.3270
+
+# ==================== 性能阈值 ====================
+
+[performance]
+responseTime_warning = 1000    # 响应时间警告阈值(毫秒)
+responseTime_critical = 3000   # 响应时间严重阈值(毫秒)
+passRate_threshold = 80        # 通过率阈值(百分比)
+
+# ==================== 测试选项 ====================
+
+[options]
+skipRateLimitTest = false      # 是否跳过限流测试
+skipPerformanceTest = false    # 是否跳过性能测试
+enableVerboseLog = false       # 是否启用详细日志
+saveDetailedReport = true      # 是否保存详细报告

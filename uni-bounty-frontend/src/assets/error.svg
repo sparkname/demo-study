@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#FFF5F5"/>
+  <circle cx="100" cy="80" r="40" fill="none" stroke="#FF5722" stroke-width="4"/>
+  <line x1="100" y1="60" x2="100" y2="85" stroke="#FF5722" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="4" fill="#FF5722"/>
+  <text x="100" y="155" text-anchor="middle" font-family="system-ui" font-size="14" fill="#FF5722">加载失败</text>
+  <text x="100" y="175" text-anchor="middle" font-family="system-ui" font-size="12" fill="#999">点击重试</text>
+</svg>

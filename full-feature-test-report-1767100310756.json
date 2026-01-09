@@ -1,0 +1,256 @@
+{
+  "timestamp": "2025-12-30T13:11:50.756Z",
+  "environment": {
+    "baseURL": "http://localhost:8080"
+  },
+  "summary": {
+    "total": 30,
+    "passed": 9,
+    "failed": 21,
+    "skipped": 0,
+    "passRate": "30.00%"
+  },
+  "features": {
+    "认证与安全": {
+      "total": 7,
+      "passed": 1,
+      "failed": 6,
+      "tests": [
+        {
+          "name": "用户注册 - 发布者账号",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        },
+        {
+          "name": "用户注册 - 猎人账号",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        },
+        {
+          "name": "密码登录 - BCrypt加密验证",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        },
+        {
+          "name": "密码登录 - 猎人账号",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        },
+        {
+          "name": "手机号登录 - 使用手机号作为用户名",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        },
+        {
+          "name": "信誉分体系 - 初始信誉分验证 (100分)",
+          "status": "FAILED",
+          "message": "[N/A] 未登录或登录已过期，请重新登录",
+          "error": "未登录或登录已过期，请重新登录",
+          "httpStatus": "N/A"
+        },
+        {
+          "name": "登录防刷 - 错误密码尝试计数",
+          "status": "PASSED",
+          "message": ""
+        }
+      ]
+    },
+    "任务发布": {
+      "total": 5,
+      "passed": 1,
+      "failed": 4,
+      "tests": [
+        {
+          "name": "前置条件 - 发布者账户充值",
+          "status": "PASSED",
+          "message": ""
+        },
+        {
+          "name": "极速发单 - 含标题描述赏金截止时间",
+          "status": "FAILED",
+          "message": "[N/A] 未登录或登录已过期，请重新登录",
+          "error": "未登录或登录已过期，请重新登录",
+          "httpStatus": "N/A"
+        },
+        {
+          "name": "资金托管 - 发布时冻结赏金",
+          "status": "FAILED",
+          "message": "[N/A] ",
+          "error": "",
+          "httpStatus": "N/A"
+        },
+        {
+          "name": "分类筛选 - 支持多种任务类型",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        },
+        {
+          "name": "任务详情 - 获取完整任务信息",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        }
+      ]
+    },
+    "猎人抢单": {
+      "total": 5,
+      "passed": 2,
+      "failed": 3,
+      "tests": [
+        {
+          "name": "多维筛选 - 按赏金排序",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        },
+        {
+          "name": "多维筛选 - 按时间排序",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        },
+        {
+          "name": "前置条件 - 发布新任务供抢单",
+          "status": "FAILED",
+          "message": "[N/A] 未登录或登录已过期，请重新登录",
+          "error": "未登录或登录已过期，请重新登录",
+          "httpStatus": "N/A"
+        },
+        {
+          "name": "高并发抢单 - Redis Lua原子操作",
+          "status": "PASSED",
+          "message": ""
+        },
+        {
+          "name": "业务规则 - 不能抢自己发布的任务",
+          "status": "PASSED",
+          "message": ""
+        }
+      ]
+    },
+    "任务履约": {
+      "total": 5,
+      "passed": 0,
+      "failed": 5,
+      "tests": [
+        {
+          "name": "状态追踪 - 任务状态变更",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        },
+        {
+          "name": "我的任务 - 获取发布的任务列表",
+          "status": "FAILED",
+          "message": "[N/A] 未登录或登录已过期，请重新登录",
+          "error": "未登录或登录已过期，请重新登录",
+          "httpStatus": "N/A"
+        },
+        {
+          "name": "我的任务 - 获取接单的任务列表",
+          "status": "FAILED",
+          "message": "[N/A] 未登录或登录已过期，请重新登录",
+          "error": "未登录或登录已过期，请重新登录",
+          "httpStatus": "N/A"
+        },
+        {
+          "name": "取消任务 - 待抢状态可取消",
+          "status": "FAILED",
+          "message": "[N/A] 未登录或登录已过期，请重新登录",
+          "error": "未登录或登录已过期，请重新登录",
+          "httpStatus": "N/A"
+        },
+        {
+          "name": "用户统计 - 发布/完成/完成率",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        }
+      ]
+    },
+    "钱包与资产": {
+      "total": 2,
+      "passed": 0,
+      "failed": 2,
+      "tests": [
+        {
+          "name": "资产总览 - 可用余额与冻结金额",
+          "status": "FAILED",
+          "message": "[N/A] ",
+          "error": "",
+          "httpStatus": "N/A"
+        },
+        {
+          "name": "收支明细 - 交易记录查询",
+          "status": "FAILED",
+          "message": "[N/A] 未登录或登录已过期，请重新登录",
+          "error": "未登录或登录已过期，请重新登录",
+          "httpStatus": "N/A"
+        }
+      ]
+    },
+    "消息与互动": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "tests": [
+        {
+          "name": "系统通知 - 获取消息列表",
+          "status": "PASSED",
+          "message": ""
+        },
+        {
+          "name": "系统通知 - 未读消息计数",
+          "status": "PASSED",
+          "message": ""
+        }
+      ]
+    },
+    "技术亮点": {
+      "total": 4,
+      "passed": 3,
+      "failed": 1,
+      "tests": [
+        {
+          "name": "Sentinel限流 - 高并发请求测试",
+          "status": "PASSED",
+          "message": ""
+        },
+        {
+          "name": "Redis同步 - 任务状态同步到Redis",
+          "status": "PASSED",
+          "message": ""
+        },
+        {
+          "name": "性能测试 - 任务列表响应时间",
+          "status": "FAILED",
+          "message": "[404] Request failed with status code 404",
+          "error": "Request failed with status code 404",
+          "httpStatus": 404
+        },
+        {
+          "name": "性能测试 - 用户信息响应时间",
+          "status": "PASSED",
+          "message": ""
+        }
+      ]
+    }
+  }
+}

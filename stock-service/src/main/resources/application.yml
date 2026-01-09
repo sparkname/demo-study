@@ -4,26 +4,41 @@ server:
 spring:
     application:
         name: bounty-task  # 服务名称
+    profiles:
+        active: ${SPRING_PROFILES_ACTIVE:dev}
     cloud:
         nacos:
             discovery:
-                server-addr: localhost:8848
-                username: nacos
-                password: 123456
+                server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+                username: ${NACOS_USERNAME:nacos}
+                password: ${NACOS_PASSWORD:123456}
+            config:
+                server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+                username: ${NACOS_USERNAME:nacos}
+                password: ${NACOS_PASSWORD:123456}
+                file-extension: yaml
+                shared-configs:
+                    - data-id: common-config.yaml
+                      group: DEFAULT_GROUP
+                      refresh: true
         sentinel:
             transport:
-                dashboard: localhost:8080  # Sentinel 控制台地址
+                dashboard: ${SENTINEL_DASHBOARD:localhost:8858}
                 port: 8719
+            eager: true
+    config:
+        import:
+            - optional:nacos:${spring.application.name}.yaml
     datasource:
         driver-class-name: com.mysql.cj.jdbc.Driver
-        url: jdbc:mysql://localhost:3307/bounty_db?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
-        username: root
-        password: root
+        url: ${MYSQL_URL:jdbc:mysql://localhost:3307/bounty_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai}
+        username: ${MYSQL_USERNAME:root}
+        password: ${MYSQL_PASSWORD:root}
     data:
         redis:
-            host: localhost
-            port: 6379
-            database: 0
+            host: ${REDIS_HOST:localhost}
+            port: ${REDIS_PORT:6379}
+            database: ${REDIS_DATABASE:0}
             lettuce:
                 pool:
                     max-active: 8
@@ -50,20 +65,20 @@ seata:
         vgroup-mapping:
             default_tx_group: default
         grouplist:
-            default: localhost:8091
+            default: ${SEATA_SERVER:localhost:8091}
 
 # RocketMQ 配置
 rocketmq:
-    name-server: 127.0.0.1:9876
+    name-server: ${ROCKETMQ_NAMESRV:127.0.0.1:9876}
     producer:
         group: bounty-task-producer
 
 # MinIO 配置（文件存储）
 minio:
-    endpoint: http://localhost:9000
-    access-key: minioadmin
-    secret-key: minioadmin
-    bucket-name: bounty
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${MINIO_SECRET_KEY:12345678}
+    bucket-name: ${MINIO_BUCKET:bounty}
 
 # OpenFeign 配置
 feign:

@@ -1,0 +1,123 @@
+// ==========================================
+// Uni-Bounty 全局样式变量
+// 设计风格：Modern iOS / Glassmorphism / Vibrant
+// ==========================================
+
+// ============ 品牌色彩 (Vibrant iOS Style) ============
+// 更富有活力和深度的蓝色主色调
+$primary-color: #0066FF;
+$primary-gradient: linear-gradient(135deg, #0066FF 0%, #30ADFF 100%);
+$primary-hover: #0055D6;
+
+// 辅助色 - 紫色更加深邃
+$secondary-color: #5E5CE6;
+$secondary-gradient: linear-gradient(135deg, #5E5CE6 0%, #8E8CFF 100%);
+
+// 强调色 - 更加醒目的粉红
+$accent-color: #FF2D55;
+$accent-gradient: linear-gradient(135deg, #FF2D55 0%, #FF5E7D 100%);
+
+// 状态色 - 更加明亮
+$success-color: #30D158; // Vibrant Green
+$success-gradient: linear-gradient(135deg, #30D158 0%, #70E088 100%);
+
+$warning-color: #FF9F0A; // Vibrant Orange
+$warning-gradient: linear-gradient(135deg, #FF9F0A 0%, #FFD60A 100%);
+
+$danger-color: #FF453A; // Vibrant Red
+$danger-gradient: linear-gradient(135deg, #FF453A 0%, #FF6961 100%);
+
+// Legacy compatibility variables 
+$primary-light: #64D2FF;
+$success-dark: #208035;
+$text-disabled: #AEAEB2;
+$navy-color: #1C1C1E;
+$navy-light: #2C2C2E;
+
+// ============ 中性色 / 背景 ============
+$bg-color: #F5F5F7; // Slightly cooler gray
+$bg-color-secondary: #FFFFFF;
+
+// 玻璃拟态 (Enhanced Glassmorphism)
+// 增加饱和度和模糊度，制造"高级感"
+$glass-bg: rgba(255, 255, 255, 0.85);
+$glass-border: rgba(255, 255, 255, 0.7);
+$glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+$glass-blur: 24px;
+$glass-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.6));
+
+$card-bg: #FFFFFF;
+$border-color: rgba(60, 60, 67, 0.15); // Softer separator
+
+// ============ 文字颜色 ============
+$text-primary: #1D1D1F; // Almost black, softer
+$text-secondary: #86868B;
+$text-tertiary: #AEAEB2;
+$text-placeholder: #C7C7CC;
+
+// ============ 赏金专用 ============
+// 金钱色彩更加诱人
+$bounty-color: #FF9500;
+$bounty-gradient: linear-gradient(135deg, #FF9500 0%, #FFCC00 100%);
+$bounty-bg: rgba(255, 149, 0, 0.12);
+
+// ============ 字体 ============
+$font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+$font-family-number: "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+
+// 字号
+$font-size-xs: 11px;
+$font-size-sm: 13px;
+$font-size-md: 15px;
+$font-size-lg: 17px;
+$font-size-xl: 20px;
+$font-size-xxl: 28px;
+$font-size-huge: 34px;
+
+// 赏金数字
+$bounty-size-sm: 16px;
+$bounty-size-md: 20px;
+$bounty-size-lg: 28px;
+$bounty-size-xl: 36px;
+
+// ============ 间距 ============
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 20px;
+$spacing-xxl: 32px;
+
+// ============ 圆角 ============
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 18px; // More modern curve
+$radius-xl: 24px;
+$radius-xxl: 36px;
+$radius-round: 50%;
+
+// ============ 阴影 ============
+// 更柔和更有层次感的阴影
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+$shadow-md: 0 8px 16px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.08);
+$shadow-float: 0 20px 48px rgba(0, 0, 0, 0.12);
+$shadow-colored-primary: 0 8px 20px rgba(0, 102, 255, 0.25);
+$shadow-colored-success: 0 8px 20px rgba(48, 209, 88, 0.25);
+$shadow-colored-warning: 0 8px 20px rgba(255, 159, 10, 0.25);
+
+// ============ 动画 ============
+$transition-fast: 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+$transition-normal: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+$transition-bounce: 0.5s cubic-bezier(0.19, 1, 0.22, 1); // Apple-style spring
+$transition-smooth: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+// ============ 安全区域 ============
+$safe-area-top: env(safe-area-inset-top);
+$safe-area-bottom: env(safe-area-inset-bottom);
+
+// ============ 层级 ============
+$z-index-popup: 100;
+$z-index-overlay: 200;
+$z-index-modal: 300;
+$z-index-toast: 400;

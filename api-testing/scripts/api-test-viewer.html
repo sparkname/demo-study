@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni-Bounty API 测试报告查看器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-card .label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .stat-card.total .value { color: #667eea; }
+        .stat-card.passed .value { color: #00d68f; }
+        .stat-card.failed .value { color: #ff4757; }
+        .stat-card.rate .value { color: #ffa502; }
+
+        .report-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .test-group {
+            margin-bottom: 30px;
+        }
+
+        .test-group h2 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .test-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #ddd;
+            background: #f9f9f9;
+            transition: all 0.3s;
+        }
+
+        .test-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .test-item.passed {
+            border-left-color: #00d68f;
+            background: #f0fff4;
+        }
+
+        .test-item.failed {
+            border-left-color: #ff4757;
+            background: #fff5f5;
+        }
+
+        .test-item .name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .test-item .message {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .test-item .details {
+            margin-top: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge.passed {
+            background: #00d68f;
+            color: white;
+        }
+
+        .badge.failed {
+            background: #ff4757;
+            color: white;
+        }
+
+        .upload-area {
+            text-align: center;
+            padding: 40px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f9f9ff;
+        }
+
+        .upload-area.drag-over {
+            border-color: #667eea;
+            background: #f0f0ff;
+        }
+
+        .upload-area i {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: #666;
+            margin: 10px 0;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        .filter-bar {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid white;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Uni-Bounty API 测试报告查看器</h1>
+            <p class="subtitle">上传测试报告 JSON 文件以查看详细结果</p>
+        </div>
+
+        <div id="uploadSection">
+            <div class="report-content">
+                <div class="upload-area" id="uploadArea">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M12,19L8,15H10.5V12H13.5V15H16L12,19Z" />
+                        </svg>
+                        <h3>拖拽或点击上传测试报告</h3>
+                        <p>支持 .json 格式</p>
+                        <p style="color: #999; font-size: 12px; margin-top: 15px;">
+                            提示：运行测试后会生成 api-test-report-*.json 文件
+                        </p>
+                    </div>
+                </div>
+                <input type="file" id="fileInput" accept=".json" />
+            </div>
+        </div>
+
+        <div id="reportSection" style="display: none;">
+            <div class="stats">
+                <div class="stat-card total">
+                    <div class="label">总测试数</div>
+                    <div class="value" id="totalCount">0</div>
+                </div>
+                <div class="stat-card passed">
+                    <div class="label">通过</div>
+                    <div class="value" id="passedCount">0</div>
+                </div>
+                <div class="stat-card failed">
+                    <div class="label">失败</div>
+                    <div class="value" id="failedCount">0</div>
+                </div>
+                <div class="stat-card rate">
+                    <div class="label">通过率</div>
+                    <div class="value" id="passRate">0%</div>
+                </div>
+            </div>
+
+            <div class="report-content">
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="passed">仅通过</button>
+                    <button class="filter-btn" data-filter="failed">仅失败</button>
+                </div>
+                <div id="testDetails"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Uni-Bounty Backend Team © 2025</p>
+        </div>
+    </div>
+
+    <script>
+        let currentReport = null;
+        let currentFilter = 'all';
+
+        // 文件上传区域
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadSection = document.getElementById('uploadSection');
+        const reportSection = document.getElementById('reportSection');
+
+        // 点击上传
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // 拖拽上传
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('drag-over');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('drag-over');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('drag-over');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        // 处理文件
+        function handleFile(file) {
+            if (!file.name.endsWith('.json')) {
+                alert('请上传 JSON 格式的测试报告');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const report = JSON.parse(e.target.result);
+                    currentReport = report;
+                    displayReport(report);
+                } catch (error) {
+                    alert('文件解析失败，请确保是有效的 JSON 文件');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // 显示报告
+        function displayReport(report) {
+            uploadSection.style.display = 'none';
+            reportSection.style.display = 'block';
+
+            // 更新统计数据
+            document.getElementById('totalCount').textContent = report.summary.total;
+            document.getElementById('passedCount').textContent = report.summary.passed;
+            document.getElementById('failedCount').textContent = report.summary.failed;
+            document.getElementById('passRate').textContent = report.summary.passRate;
+
+            // 显示测试详情
+            renderTestDetails(report.details);
+        }
+
+        // 渲染测试详情
+        function renderTestDetails(details) {
+            const container = document.getElementById('testDetails');
+            
+            // 按模块分组
+            const groups = {};
+            details.forEach(test => {
+                const moduleName = test.name.split('.')[0] || 'Other';
+                if (!groups[moduleName]) {
+                    groups[moduleName] = [];
+                }
+                groups[moduleName].push(test);
+            });
+
+            // 渲染
+            let html = '';
+            Object.keys(groups).forEach(moduleName => {
+                const tests = groups[moduleName];
+                
+                // 应用筛选
+                const filteredTests = tests.filter(test => {
+                    if (currentFilter === 'all') return true;
+                    if (currentFilter === 'passed') return test.status === 'PASSED';
+                    if (currentFilter === 'failed') return test.status === 'FAILED';
+                    return true;
+                });
+
+                if (filteredTests.length === 0) return;
+
+                html += `<div class="test-group">`;
+                html += `<h2>${getModuleName(moduleName)}</h2>`;
+                
+                filteredTests.forEach(test => {
+                    const statusClass = test.status === 'PASSED' ? 'passed' : 'failed';
+                    const statusBadge = test.status === 'PASSED' 
+                        ? '<span class="badge passed">✓ 通过</span>'
+                        : '<span class="badge failed">✗ 失败</span>';
+                    
+                    html += `<div class="test-item ${statusClass}">`;
+                    html += `<div class="name">${test.name} ${statusBadge}</div>`;
+                    html += `<div class="message">${test.message}</div>`;
+                    
+                    if (test.url) {
+                        html += `<div class="details">`;
+                        html += `<strong>接口:</strong> ${test.method} ${test.url}`;
+                        if (test.responseTime) {
+                            html += ` | <strong>响应时间:</strong> ${test.responseTime}`;
+                        }
+                        html += `</div>`;
+                    }
+                    
+                    html += `</div>`;
+                });
+                
+                html += `</div>`;
+            });
+
+            container.innerHTML = html || '<div class="empty-state"><p>没有符合筛选条件的测试</p></div>';
+        }
+
+        // 获取模块名称
+        function getModuleName(code) {
+            const names = {
+                '1': '🔐 用户认证模块',
+                '2': '📦 任务大厅模块',
+                '3': '📋 订单管理模块',
+                '4': '💬 消息通知模块',
+                '5': '💰 钱包模块',
+                '6': '🔍 搜索模块',
+                '7': '🌍 地图定位模块',
+                '8': '🛡️ 限流测试',
+                '9': '⚠️ 错误处理',
+                '10': '⚡ 性能测试'
+            };
+            return names[code] || code;
+        }
+
+        // 筛选按钮
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                currentFilter = btn.dataset.filter;
+                if (currentReport) {
+                    renderTestDetails(currentReport.details);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -4,24 +4,43 @@ server:
 spring:
     application:
         name: bounty-wallet  # 服务名称
+    profiles:
+        active: ${SPRING_PROFILES_ACTIVE:dev}
     cloud:
         nacos:
             discovery:
-                server-addr: localhost:8848
-                username: nacos
-                password: 123456
+                server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+                username: ${NACOS_USERNAME:nacos}
+                password: ${NACOS_PASSWORD:123456}
+            config:
+                server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+                username: ${NACOS_USERNAME:nacos}
+                password: ${NACOS_PASSWORD:123456}
+                file-extension: yaml
+                shared-configs:
+                    - data-id: common-config.yaml
+                      group: DEFAULT_GROUP
+                      refresh: true
+        sentinel:
+            transport:
+                dashboard: ${SENTINEL_DASHBOARD:localhost:8858}
+                port: 8721
+            eager: true
+    config:
+        import:
+            - optional:nacos:${spring.application.name}.yaml
     datasource:
         driver-class-name: com.mysql.cj.jdbc.Driver
-        url: jdbc:mysql://localhost:3307/bounty_db?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
-        username: root
-        password: root
+        url: ${MYSQL_URL:jdbc:mysql://localhost:3307/bounty_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai}
+        username: ${MYSQL_USERNAME:root}
+        password: ${MYSQL_PASSWORD:root}
     data:
         redis:
-            host: localhost
-            port: 6379
-            database: 0
+            host: ${REDIS_HOST:localhost}
+            port: ${REDIS_PORT:6379}
+            database: ${REDIS_DATABASE:0}
 
-# MyBatis Plus 配置
+# MyBatis Plus 配置  jdbc:mysql://localhost:3306/bounty_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
 mybatis-plus:
     configuration:
         log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
@@ -36,7 +55,7 @@ seata:
         vgroup-mapping:
             default_tx_group: default
         grouplist:
-            default: localhost:8091
+            default: ${SEATA_SERVER:localhost:8091}
 
 # Sa-Token 配置
 sa-token:

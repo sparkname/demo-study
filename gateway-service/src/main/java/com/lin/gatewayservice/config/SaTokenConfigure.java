@@ -47,6 +47,8 @@ public class SaTokenConfigure {
 
                 // 排除不需要鉴权的路由
                 .addExclude("/user/login", "/user/register")
+                // 排除任务列表和详情的查看（游客可见）
+                .addExclude("/task/waiting", "/task/*/", "/search/task", "/search/hot")
 
                 // 鉴权方法
                 .setAuth(obj -> {
@@ -61,12 +63,27 @@ public class SaTokenConfigure {
                     SaRouter.match("/task/*/uploadImage", r -> StpUtil.checkLogin());
                     SaRouter.match("/task/my/**", r -> StpUtil.checkLogin());
 
+                    // 订单相关（全部需要登录）
+                    SaRouter.match("/order/**", r -> StpUtil.checkLogin());
+
+                    // 搜索相关（搜索历史需要登录）
+                    SaRouter.match("/search/history", r -> StpUtil.checkLogin());
+
+                    // 上传相关（需要登录）
+                    SaRouter.match("/upload/**", r -> StpUtil.checkLogin());
+
+                    // 消息相关（全部需要登录）
+                    SaRouter.match("/message/**", r -> StpUtil.checkLogin());
+
                     // 钱包相关（全部需要登录）
                     SaRouter.match("/wallet/**", r -> StpUtil.checkLogin());
 
-                    // 用户信息（除了登录注册）
+                    // 用户信息（除了登录注册和公开查看）
                     SaRouter.match("/user/info", r -> StpUtil.checkLogin());
+                    SaRouter.match("/user/profile", r -> StpUtil.checkLogin());
                     SaRouter.match("/user/logout", r -> StpUtil.checkLogin());
+                    // 除了特定排除的，所有 /user/* 都需要登录
+                    SaRouter.match("/user/*", r -> StpUtil.checkLogin());
                 })
 
                 // 异常处理方法

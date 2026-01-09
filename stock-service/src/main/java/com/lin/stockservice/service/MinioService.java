@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import jakarta.annotation.PostConstruct;
 import java.io.InputStream;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -22,6 +23,47 @@ public class MinioService {
 
     @Autowired
     private MinioConfig minioConfig;
+    
+    /**
+     * 服务启动时初始化 bucket 并设置公开访问策略
+     */
+    @PostConstruct
+    public void init() {
+        try {
+            String bucketName = minioConfig.getBucketName();
+            boolean bucketExists = minioClient.bucketExists(
+                    BucketExistsArgs.builder().bucket(bucketName).build());
+            
+            if (!bucketExists) {
+                minioClient.makeBucket(MakeBucketArgs.builder().bucket(bucketName).build());
+                System.out.println("✅ MinIO bucket '" + bucketName + "' 创建成功");
+            }
+            
+            // 设置 bucket 为公开读取（关键！解决 403 问题）
+            String publicPolicy = "{\n" +
+                "  \"Version\": \"2012-10-17\",\n" +
+                "  \"Statement\": [\n" +
+                "    {\n" +
+                "      \"Effect\": \"Allow\",\n" +
+                "      \"Principal\": \"*\",\n" +
+                "      \"Action\": [\"s3:GetObject\"],\n" +
+                "      \"Resource\": [\"arn:aws:s3:::" + bucketName + "/*\"]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+            
+            minioClient.setBucketPolicy(
+                SetBucketPolicyArgs.builder()
+                    .bucket(bucketName)
+                    .config(publicPolicy)
+                    .build());
+            
+            System.out.println("✅ MinIO bucket '" + bucketName + "' 已设置为公开访问");
+            
+        } catch (Exception e) {
+            System.err.println("⚠️ MinIO 初始化警告: " + e.getMessage());
+        }
+    }
 
     /**
      * 上传文件
@@ -31,11 +73,29 @@ public class MinioService {
     public String uploadFile(MultipartFile file) throws Exception {
         String bucketName = minioConfig.getBucketName();
         
-        // 检查桶是否存在，不存在则创建
+        // 检查桶是否存在，不存在则创建并设置公开策略
         boolean bucketExists = minioClient.bucketExists(
                 BucketExistsArgs.builder().bucket(bucketName).build());
         if (!bucketExists) {
             minioClient.makeBucket(MakeBucketArgs.builder().bucket(bucketName).build());
+            
+            // 设置公开访问策略
+            String publicPolicy = "{\n" +
+                "  \"Version\": \"2012-10-17\",\n" +
+                "  \"Statement\": [\n" +
+                "    {\n" +
+                "      \"Effect\": \"Allow\",\n" +
+                "      \"Principal\": \"*\",\n" +
+                "      \"Action\": [\"s3:GetObject\"],\n" +
+                "      \"Resource\": [\"arn:aws:s3:::" + bucketName + "/*\"]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+            minioClient.setBucketPolicy(
+                SetBucketPolicyArgs.builder()
+                    .bucket(bucketName)
+                    .config(publicPolicy)
+                    .build());
         }
 
         // 生成唯一文件名

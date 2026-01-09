@@ -1,0 +1,230 @@
+{
+  "environment": "dev",
+  "baseURL": "http://localhost:8080/api",
+  "timestamp": "2025-12-18T14:08:04.181Z",
+  "summary": {
+    "total": 25,
+    "passed": 0,
+    "failed": 25,
+    "skipped": 1,
+    "passRate": "0.00%"
+  },
+  "details": [
+    {
+      "name": "1.1 发送验证码",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:07:54.394Z",
+      "url": "/auth/sms/send",
+      "method": "POST",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "1.2 手机号登录",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:07:55.413Z",
+      "url": "/auth/login",
+      "method": "POST",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "1.3 获取用户信息",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:07:55.940Z",
+      "url": "/user/profile",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "1.4 修改用户信息",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:07:56.459Z",
+      "url": "/user/profile",
+      "method": "PUT",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "2.1 获取任务列表（基础）",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:07:56.467Z",
+      "url": "/task/list",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "2.2 获取任务列表（筛选）",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:07:56.985Z",
+      "url": "/task/list",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "2.3 发布任务",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:07:57.494Z",
+      "url": "/task/publish",
+      "method": "POST",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "2.5.1 接单账号登录",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:07:58.520Z",
+      "url": "/auth/login",
+      "method": "POST",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "2.5.3 恢复原账号登录",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:07:58.527Z",
+      "url": "/auth/login",
+      "method": "POST",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "3.1 获取我发布的订单",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:07:59.054Z",
+      "url": "/order/my",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "3.2 获取我接的订单",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:07:59.562Z",
+      "url": "/order/my",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "4.1 获取系统消息",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:08:00.076Z",
+      "url": "/message/list",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "4.2 获取任务消息",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:08:00.597Z",
+      "url": "/message/list",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "5.1 获取钱包信息",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:08:00.606Z",
+      "url": "/wallet/info",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "5.2 获取交易记录",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:08:01.127Z",
+      "url": "/wallet/transactions",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "6.1 搜索任务",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:08:01.135Z",
+      "url": "/search/task",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "6.2 获取热门搜索",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:08:01.652Z",
+      "url": "/search/hot",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "7.1 地理编码",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:08:01.659Z",
+      "url": "/map/geocode",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "7.2 逆地理编码",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:08:02.179Z",
+      "url": "/map/reverse-geocode",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "9.1 访问不存在的任务",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:08:02.185Z",
+      "url": "/task/NONEXISTENT_TASK_ID",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "9.2 无效参数（缺少必需字段）",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:08:02.706Z",
+      "url": "/task/publish",
+      "method": "POST",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "9.3 未授权访问",
+      "status": "FAILED",
+      "message": "请求失败: 404 - Request failed with status code 404",
+      "timestamp": "2025-12-18T14:08:03.228Z",
+      "url": "/user/profile",
+      "method": "GET",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "name": "10.1 任务列表响应时间",
+      "status": "FAILED",
+      "message": "请求失败",
+      "timestamp": "2025-12-18T14:08:03.235Z"
+    },
+    {
+      "name": "10.2 用户信息响应时间",
+      "status": "FAILED",
+      "message": "请求失败",
+      "timestamp": "2025-12-18T14:08:03.552Z"
+    },
+    {
+      "name": "10.3 钱包信息响应时间",
+      "status": "FAILED",
+      "message": "请求失败",
+      "timestamp": "2025-12-18T14:08:03.861Z"
+    }
+  ]
+}

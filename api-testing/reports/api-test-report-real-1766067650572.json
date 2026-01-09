@@ -1,0 +1,121 @@
+{
+  "environment": "dev",
+  "baseURL": "http://localhost:8080",
+  "timestamp": "2025-12-18T14:20:50.572Z",
+  "summary": {
+    "total": 16,
+    "passed": 10,
+    "failed": 6,
+    "passRate": "62.50%"
+  },
+  "details": [
+    {
+      "name": "0.1 准备测试账号",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T14:20:44.080Z"
+    },
+    {
+      "name": "1.1 用户登录功能验证",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T14:20:44.107Z"
+    },
+    {
+      "name": "1.2 获取当前用户信息",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T14:20:44.643Z"
+    },
+    {
+      "name": "1.3 获取指定用户信息",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T14:20:45.157Z"
+    },
+    {
+      "name": "1.4 获取用户余额",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T14:20:45.686Z"
+    },
+    {
+      "name": "2.1 获取任务大厅列表",
+      "status": "N/A",
+      "message": "N/A - 获取任务列表失败",
+      "timestamp": "2025-12-18T14:20:45.705Z",
+      "error": "获取任务列表失败"
+    },
+    {
+      "name": "2.2 发布任务",
+      "status": "N/A",
+      "message": "N/A - 发布任务失败",
+      "timestamp": "2025-12-18T14:20:46.845Z",
+      "error": "发布任务失败"
+    },
+    {
+      "name": "2.5 获取我发布的任务",
+      "status": "N/A",
+      "message": "N/A - 获取我的任务失败",
+      "timestamp": "2025-12-18T14:20:47.885Z",
+      "error": "获取我的任务失败"
+    },
+    {
+      "name": "2.6 获取我接的任务",
+      "status": "N/A",
+      "message": "N/A - 获取我接的任务失败",
+      "timestamp": "2025-12-18T14:20:48.418Z",
+      "error": "获取我接的任务失败"
+    },
+    {
+      "name": "3.1 获取交易记录",
+      "status": "N/A",
+      "message": "N/A - 获取交易记录失败",
+      "timestamp": "2025-12-18T14:20:48.442Z",
+      "error": "获取交易记录失败"
+    },
+    {
+      "name": "3.2 充值接口测试",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T14:20:48.991Z"
+    },
+    {
+      "name": "4.1 未登录访问（应该失败）",
+      "status": "N/A",
+      "message": "N/A - 未登录状态不应该能访问用户信息",
+      "timestamp": "2025-12-18T14:20:48.995Z",
+      "error": "未登录状态不应该能访问用户信息"
+    },
+    {
+      "name": "4.2 用户登出",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T14:20:49.540Z"
+    },
+    {
+      "name": "5.1 用户信息响应时间",
+      "status": "PASSED",
+      "message": "19ms (正常)",
+      "timestamp": "2025-12-18T14:20:49.599Z",
+      "responseTime": 19,
+      "threshold": 1000
+    },
+    {
+      "name": "5.2 任务列表响应时间",
+      "status": "PASSED",
+      "message": "36ms (正常)",
+      "timestamp": "2025-12-18T14:20:49.944Z",
+      "responseTime": 36,
+      "threshold": 1000
+    },
+    {
+      "name": "5.3 交易记录响应时间",
+      "status": "PASSED",
+      "message": "19ms (正常)",
+      "timestamp": "2025-12-18T14:20:50.267Z",
+      "responseTime": 19,
+      "threshold": 1000
+    }
+  ]
+}

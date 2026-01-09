@@ -5,6 +5,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.cloud.openfeign.EnableFeignClients;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * Bounty-Task 任务服务启动类
@@ -14,6 +15,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 @EnableDiscoveryClient
 @EnableFeignClients(basePackages = "com.lin.stockservice.feign")
 @MapperScan("com.lin.stockservice.mapper")
+@EnableScheduling
 public class StockServiceApplication {
     public static void main(String[] args) {
         SpringApplication.run(StockServiceApplication.class, args);

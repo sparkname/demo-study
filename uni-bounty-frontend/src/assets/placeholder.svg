@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#F5F5F5"/>
+  <g fill="#E0E0E0">
+    <rect x="60" y="40" width="80" height="60" rx="4"/>
+    <circle cx="80" cy="60" r="8"/>
+    <polygon points="60,100 100,70 140,100"/>
+    <polygon points="100,100 130,80 140,100"/>
+  </g>
+  <text x="100" y="140" text-anchor="middle" font-family="system-ui" font-size="14" fill="#BDBDBD">暂无图片</text>
+</svg>

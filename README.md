@@ -192,7 +192,7 @@ public Map<String, Object> confirmTask(@PathVariable Long taskId) {
     // 2. 调用钱包服务，将冻结资金打给猎人 (bounty-wallet 数据库)
     walletFeignClient.payToHunter(...);
     
-    // 如果任何一步失败，Seata 自动回滚所有数据库操作
+    // 如果任何一步失败，Seata 自动回滚所有数据库操作 
 }
 ```
 

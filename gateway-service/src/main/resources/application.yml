@@ -17,19 +17,113 @@ spring:
         - id: bounty-user-route
           uri: lb://bounty-user
           predicates:
-            - Path=/user/**
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
 
         # ============ 任务服务路由 ============
         - id: bounty-task-route
           uri: lb://bounty-task
           predicates:
-            - Path=/task/**
+            - Path=/api/task/**
+          filters:
+            - StripPrefix=1
+
+        # ============ 订单服务路由 ============
+        - id: bounty-order-route
+          uri: lb://bounty-task
+          predicates:
+            - Path=/api/order/**
+          filters:
+            - StripPrefix=1
+
+        # ============ 搜索服务路由 ============
+        - id: bounty-search-route
+          uri: lb://bounty-task
+          predicates:
+            - Path=/api/search/**
+          filters:
+            - StripPrefix=1
+
+        # ============ 上传服务路由 ============
+        - id: bounty-upload-route
+          uri: lb://bounty-task
+          predicates:
+            - Path=/api/upload/**
+          filters:
+            - StripPrefix=1
+
+        # ============ 消息服务路由 ============
+        - id: bounty-message-route
+          uri: lb://bounty-task
+          predicates:
+            - Path=/api/message/**
+          filters:
+            - StripPrefix=1
 
         # ============ 钱包服务路由 ============
         - id: bounty-wallet-route
           uri: lb://bounty-wallet
           predicates:
-            - Path=/wallet/**
+            - Path=/api/wallet/**
+          filters:
+            - StripPrefix=1
+
+        # ============ 收藏服务路由 ============
+        - id: bounty-favorite-route
+          uri: lb://bounty-task
+          predicates:
+            - Path=/api/favorite/**
+          filters:
+            - StripPrefix=1
+
+        # ============ 举报服务路由 ============
+        - id: bounty-report-route
+          uri: lb://bounty-task
+          predicates:
+            - Path=/api/report/**
+          filters:
+            - StripPrefix=1
+
+        # ============ 地理位置服务路由 (LBS) ============
+        - id: bounty-geo-route
+          uri: lb://bounty-task
+          predicates:
+            - Path=/api/geo/**
+          filters:
+            - StripPrefix=1
+
+        # ============ 推荐服务路由 ============
+        - id: bounty-recommend-route
+          uri: lb://bounty-task
+          predicates:
+            - Path=/api/recommend/**
+          filters:
+            - StripPrefix=1
+
+        # ============ AI 智能助手路由 ============
+        - id: bounty-ai-route
+          uri: lb://bounty-task
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=1
+
+        # ============ 社区圈子路由 ============
+        - id: bounty-circle-route
+          uri: lb://bounty-task
+          predicates:
+            - Path=/api/circle/**
+          filters:
+            - StripPrefix=1
+
+        # ============ 数据分析路由 ============
+        - id: bounty-analytics-route
+          uri: lb://bounty-task
+          predicates:
+            - Path=/api/analytics/**
+          filters:
+            - StripPrefix=1
 
   data:
     redis:

@@ -1,0 +1,99 @@
+{
+  "environment": "dev",
+  "baseURL": "http://localhost:8080/api",
+  "timestamp": "2025-12-18T10:30:00.000Z",
+  "summary": {
+    "total": 28,
+    "passed": 26,
+    "failed": 2,
+    "skipped": 0,
+    "passRate": "92.86%"
+  },
+  "details": [
+    {
+      "name": "1.1 发送验证码",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T10:30:01.123Z",
+      "url": "/auth/sms/send",
+      "method": "POST",
+      "responseTime": "145ms"
+    },
+    {
+      "name": "1.2 手机号登录",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T10:30:02.456Z",
+      "url": "/auth/login",
+      "method": "POST",
+      "responseTime": "234ms"
+    },
+    {
+      "name": "1.3 获取用户信息",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T10:30:03.789Z",
+      "url": "/user/profile",
+      "method": "GET",
+      "responseTime": "98ms"
+    },
+    {
+      "name": "2.1 获取任务列表（基础）",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T10:30:04.012Z",
+      "url": "/task/list",
+      "method": "GET",
+      "responseTime": "156ms"
+    },
+    {
+      "name": "2.2 获取任务列表（筛选）",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T10:30:04.345Z",
+      "url": "/task/list",
+      "method": "GET",
+      "responseTime": "142ms"
+    },
+    {
+      "name": "2.3 发布任务",
+      "status": "FAILED",
+      "message": "业务code错误: 期望200, 实际400",
+      "timestamp": "2025-12-18T10:30:05.678Z",
+      "url": "/task/publish",
+      "method": "POST",
+      "expected": 200,
+      "actual": 400,
+      "errorMessage": "赏金金额不能低于最小值"
+    },
+    {
+      "name": "3.1 获取我发布的订单",
+      "status": "PASSED",
+      "message": "测试通过",
+      "timestamp": "2025-12-18T10:30:06.901Z",
+      "url": "/order/my",
+      "method": "GET",
+      "responseTime": "189ms"
+    },
+    {
+      "name": "5.1 获取钱包信息",
+      "status": "FAILED",
+      "message": "钱包信息缺少字段: canWithdraw",
+      "timestamp": "2025-12-18T10:30:07.234Z",
+      "url": "/wallet/info",
+      "method": "GET",
+      "validation": {
+        "valid": false,
+        "message": "钱包信息缺少字段: canWithdraw"
+      }
+    },
+    {
+      "name": "10.1 任务列表响应时间",
+      "status": "PASSED",
+      "message": "234ms",
+      "timestamp": "2025-12-18T10:30:15.567Z",
+      "responseTime": 234,
+      "threshold": 1000
+    }
+  ]
+}
