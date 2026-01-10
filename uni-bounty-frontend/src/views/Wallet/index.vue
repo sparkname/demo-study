@@ -1,195 +1,245 @@
 <template>
   <div class="wallet-page">
-    <van-nav-bar
-      title="我的钱包"
-      left-arrow
-      @click-left="goBack"
-    />
-    
-    <!-- 余额卡片 -->
-    <div class="balance-card">
-      <div class="balance-info">
-        <p class="label">账户余额 (元)</p>
-        <div class="amount">
-          <span class="value">{{ currentBalance?.toFixed(2) || '0.00' }}</span>
-        </div>
-        <p class="frozen" v-if="walletInfo.frozenBalance > 0">
-          冻结金额：¥{{ walletInfo.frozenBalance?.toFixed(2) }}
-        </p>
+    <!-- Floating Decorations -->
+    <FloatingDecorations :count="6" :seed="456" />
+
+    <!-- Header -->
+    <header class="wallet-header">
+      <div class="header-top">
+        <button class="back-btn" @click="goBack">
+          <span class="icon">←</span>
+        </button>
+        <span class="header-title">我的资产</span>
+        <div class="header-spacer"></div>
       </div>
-      <div class="actions">
-        <van-button type="primary" round size="small" @click="handleWithdraw">
-          提现
-        </van-button>
-        <van-button plain round size="small" @click="handleRecharge">
-          充值
-        </van-button>
-      </div>
-    </div>
-    
-    <!-- 数据统计 -->
-    <div class="stats-row">
-      <div class="stat-item">
-        <span class="value">¥{{ walletInfo.totalIncome?.toFixed(2) || '0.00' }}</span>
-        <span class="label">累计收入</span>
-      </div>
-      <div class="stat-item">
-        <span class="value">¥{{ walletInfo.totalExpense?.toFixed(2) || '0.00' }}</span>
-        <span class="label">累计支出</span>
-      </div>
-      <div class="stat-item">
-        <span class="value refund">¥{{ walletInfo.totalRefund?.toFixed(2) || '0.00' }}</span>
-        <span class="label">退回金额</span>
-      </div>
-    </div>
-    
-    <!-- 交易记录 -->
-    <div class="transaction-section">
-      <div class="section-header">
-        <h3>交易记录</h3>
-      </div>
-      
-      <van-list
-        v-model:loading="loading"
-        :finished="finished"
-        finished-text="没有更多记录了"
-        @load="loadTransactions"
-      >
-        <div 
-          v-for="item in transactions"
-          :key="item.transactionId || item.id"
-          class="transaction-item"
-        >
-          <div class="info">
-            <div class="title-row">
-              <h4>{{ item.title }}</h4>
-              <van-tag 
-                v-if="item.type === 'REFUND'" 
-                type="warning" 
-                size="small"
-              >
-                退回
-              </van-tag>
+
+      <!-- Balance Card -->
+      <div class="balance-container">
+        <div class="balance-card">
+          <div class="card-pattern"></div>
+          <div class="balance-label">
+            <span>总资产估值 (CNY)</span>
+            <span class="eye-icon">👁️</span>
+          </div>
+          <div class="balance-amount">
+            <span class="currency">¥</span>
+            <span class="amount-value">{{ (currentBalance || 0).toFixed(2) }}</span>
+          </div>
+          
+          <div class="balance-meta">
+            <div class="meta-item">
+              <span class="label">冻结金额</span>
+              <span class="value">¥{{ walletInfo.frozenBalance?.toFixed(2) || '0.00' }}</span>
             </div>
-            <p>{{ formatTime(item.createTime) }}</p>
-          </div>
-          <div :class="['amount', getAmountClass(item.type)]">
-            {{ getAmountPrefix(item.type) }}¥{{ (item.amount || 0).toFixed(2) }}
+            <div class="meta-item">
+              <span class="label">可提现</span>
+              <span class="value">¥{{ walletInfo.canWithdraw?.toFixed(2) || '0.00' }}</span>
+            </div>
           </div>
         </div>
-        
-        <!-- 空状态 -->
-        <div v-if="!loading && transactions.length === 0" class="empty-state">
-          <div class="empty-icon">💸</div>
-          <p class="empty-text">暂无交易记录</p>
+
+        <!-- Action Buttons -->
+        <div class="wallet-actions">
+          <MaxButton 
+            class="action-btn recharge-btn"
+            variant="primary"
+            icon="⚡"
+            @click="handleRecharge"
+          >
+            急速充值
+          </MaxButton>
+          <MaxButton 
+            class="action-btn withdraw-btn"
+            variant="outline"
+            icon="💸"
+            @click="handleWithdraw"
+          >
+            申请提现
+          </MaxButton>
         </div>
-      </van-list>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="wallet-content">
+      <!-- Income/Expense Stats -->
+      <div class="stats-grid">
+        <div class="stat-card income">
+          <div class="icon">📈</div>
+          <div class="info">
+            <span class="label">累计收入</span>
+            <span class="value">¥{{ (walletInfo.totalIncome || 0).toFixed(2) }}</span>
+          </div>
+        </div>
+        <div class="stat-card expense">
+          <div class="icon">📉</div>
+          <div class="info">
+            <span class="label">累计支出</span>
+            <span class="value">¥{{ (walletInfo.totalExpense || 0).toFixed(2) }}</span>
+          </div>
+        </div>
+        <div class="stat-card refund">
+          <div class="icon">↩️</div>
+          <div class="info">
+            <span class="label">退款金额</span>
+            <span class="value">¥{{ (walletInfo.totalRefund || 0).toFixed(2) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transactions -->
+      <div class="transactions-section">
+        <div class="section-title">
+          <h3>账单明细</h3>
+          <span class="filter">全部 ▼</span>
+        </div>
+
+        <van-list
+          v-model:loading="loading"
+          :finished="finished"
+          finished-text="没有更多记录了"
+          @load="loadTransactions"
+          class="transaction-list"
+        >
+          <div 
+            v-for="(item, index) in transactions"
+            :key="item.transactionId || item.id"
+            class="trans-item"
+            :style="{ animationDelay: `${index * 0.05}s` }"
+          >
+            <div class="trans-icon" :class="getTransTypeClass(item.type)">
+              {{ getTransIcon(item.type) }}
+            </div>
+            
+            <div class="trans-info">
+              <div class="trans-main">
+                <span class="trans-title">{{ item.title }}</span>
+                <span class="trans-amount" :class="getAmountClass(item.type)">
+                  {{ getAmountPrefix(item.type) }}¥{{ (item.amount || 0).toFixed(2) }}
+                </span>
+              </div>
+              <div class="trans-sub">
+                <span class="trans-time">{{ formatTime(item.createTime) }}</span>
+                <span v-if="item.type === 'REFUND'" class="trans-tag">退款</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div v-if="!loading && transactions.length === 0" class="empty-state">
+            <span class="empty-emoji">🧾</span>
+            <p>暂无账单记录</p>
+          </div>
+        </van-list>
+      </div>
     </div>
-    
-    <!-- 提现弹窗 -->
-    <van-action-sheet
-      v-model:show="showWithdraw"
-      title="提现"
-    >
-      <div class="withdraw-form">
-        <van-field
-          v-model="withdrawAmount"
-          type="number"
-          label="提现金额"
-          placeholder="请输入提现金额"
-        />
-        <p class="hint">可提现金额：¥{{ walletInfo.canWithdraw?.toFixed(2) || '0.00' }}</p>
-        
-        <van-radio-group v-model="withdrawType" class="withdraw-type">
-          <van-radio name="ALIPAY">
-            <template #icon>
-              <span class="type-icon">💳</span>
-            </template>
-            支付宝
-          </van-radio>
-          <van-radio name="WECHAT">
-            <template #icon>
-              <span class="type-icon">💚</span>
-            </template>
-            微信
-          </van-radio>
-        </van-radio-group>
-        
-        <van-button 
-          type="primary" 
+
+    <!-- Withdraw Action Sheet -->
+    <van-action-sheet v-model:show="showWithdraw" title="提现申请" :close-on-click-overlay="true">
+      <div class="withdraw-sheet">
+        <div class="sheet-input">
+          <span class="currency">¥</span>
+          <input 
+            v-model="withdrawAmount" 
+            type="number" 
+            placeholder="0.00"
+            ref="withdrawInput"
+          >
+        </div>
+        <div class="sheet-meta">
+          <span>可提现余额 ¥{{ walletInfo.canWithdraw?.toFixed(2) }}</span>
+          <span class="all-btn" @click="withdrawAmount = walletInfo.canWithdraw">全部提现</span>
+        </div>
+
+        <div class="pay-methods">
+          <div 
+            class="method-item" 
+            :class="{ active: withdrawType === 'ALIPAY' }"
+            @click="withdrawType = 'ALIPAY'"
+          >
+            <span class="icon">💙</span>
+            <span>支付宝</span>
+            <div class="check">✓</div>
+          </div>
+          <div 
+            class="method-item" 
+            :class="{ active: withdrawType === 'WECHAT' }"
+            @click="withdrawType = 'WECHAT'"
+          >
+            <span class="icon">💚</span>
+            <span>微信支付</span>
+            <div class="check">✓</div>
+          </div>
+        </div>
+
+        <MaxButton 
           block 
-          round
+          size="lg"
           :loading="withdrawing"
           @click="confirmWithdraw"
         >
           确认提现
-        </van-button>
+        </MaxButton>
       </div>
     </van-action-sheet>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, computed } from 'vue' // 1. 引入 computed
+import { ref, reactive, onMounted, computed, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import { showToast, showSuccessToast, showFailToast } from 'vant' // 修复 Toast 引用
+import { showToast, showSuccessToast, showFailToast } from 'vant'
 import { walletApi } from '@/api/wallet'
-// 2. 引入 UserStore
 import { useUserStore } from '@/stores/user'
+import { MaxButton, FloatingDecorations } from '@/components/ui'
 import dayjs from 'dayjs'
 
 const router = useRouter()
-// 3. 初始化 Store
 const userStore = useUserStore()
 
-// 钱包信息
-// 注意：这里删掉了 balance，因为我们要用 Store 里的
+// State
 const walletInfo = reactive({
   frozenBalance: 0,
   totalIncome: 0,
   totalExpense: 0,
+  totalRefund: 0,
   canWithdraw: 0
 })
 
-// 4. 【关键修复】使用计算属性直接读取 Store 里的余额
-// 这样只要 Store 变了（比如个人中心变了），这里也会自动变
 const currentBalance = computed(() => userStore.userInfo.balance || 0)
-
-// 交易记录
 const transactions = ref([])
 const loading = ref(false)
 const finished = ref(false)
 const page = ref(1)
 
-// 提现相关
+// Withdraw State
 const showWithdraw = ref(false)
 const withdrawAmount = ref('')
 const withdrawType = ref('ALIPAY')
 const withdrawing = ref(false)
 
-// 获取钱包信息
+// Init
+onMounted(() => {
+  fetchWalletInfo()
+  loadTransactions()
+})
+
 async function fetchWalletInfo() {
   try {
     const res = await walletApi.getInfo()
-
     if (res.code === 200) {
-      // 合并数据
       Object.assign(walletInfo, res.data)
-      
-      // 【同步策略】如果接口返回了余额，顺便更新一下 Store，确保两边一致
       if (res.data.balance !== undefined) {
          userStore.updateUserInfo({ balance: res.data.balance })
       }
     }
   } catch (error) {
-    // 忽略获取钱包信息失败
+    console.error('Failed to fetch wallet info', error)
   }
 }
 
-// 加载交易记录
 async function loadTransactions() {
   if (loading.value || finished.value) return
-  
   loading.value = true
   
   try {
@@ -199,16 +249,14 @@ async function loadTransactions() {
     })
     
     if (res.code === 200) {
-      // 兼容 list 可能是 null 的情况
       const list = res.data.list || []
       transactions.value.push(...list)
       page.value++
-      
-      if (list.length === 0 || transactions.value.length >= res.data.total) {
+      if (list.length === 0 || transactions.value.length >= (res.data.total || 0)) {
         finished.value = true
       }
     } else {
-        finished.value = true
+      finished.value = true
     }
   } catch (error) {
     finished.value = true
@@ -217,40 +265,78 @@ async function loadTransactions() {
   }
 }
 
-// 提现
+// Helpers
+function formatTime(time) {
+  if (!time) return ''
+  return dayjs(time).format('MM-DD HH:mm')
+}
+
+function getTransTypeClass(type) {
+  if (['INCOME', 'REFUND'].includes(type)) return 'type-income'
+  return 'type-expense'
+}
+
+function getTransIcon(type) {
+  switch(type) {
+    case 'INCOME': return '💰'
+    case 'EXPENSE': return '💸'
+    case 'REFUND': return '↩️'
+    case 'WITHDRAW': return '🏦'
+    default: return '📄'
+  }
+}
+
+function getAmountClass(type) {
+  return ['INCOME', 'REFUND'].includes(type) ? 'text-income' : 'text-expense'
+}
+
+function getAmountPrefix(type) {
+  return ['INCOME', 'REFUND'].includes(type) ? '+' : '-'
+}
+
+// Actions
+function goBack() {
+  router.back()
+}
+
+function handleRecharge() {
+  showToast('充值功能即将上线 🚀')
+}
+
 function handleWithdraw() {
   showWithdraw.value = true
+  withdrawAmount.value = ''
 }
 
 async function confirmWithdraw() {
   const amount = parseFloat(withdrawAmount.value)
-  
   if (!amount || amount <= 0) {
-    showToast('请输入正确的提现金额')
+    showToast('请输入有效金额')
     return
   }
   
-  // 使用 currentBalance 判断
-  if (amount > walletInfo.canWithdraw && amount > currentBalance.value) {
-    showToast('提现金额超过可提现余额')
+  if (amount > walletInfo.canWithdraw || amount > currentBalance.value) {
+    showToast('余额不足')
     return
   }
   
   withdrawing.value = true
-  
   try {
     const res = await walletApi.withdraw({
       amount,
       withdrawType: withdrawType.value,
-      account: ''
+      account: '' 
     })
     
     if (res.code === 200) {
-      showSuccessToast('提现申请已提交')
+      showSuccessToast('申请提交成功')
       showWithdraw.value = false
-      withdrawAmount.value = ''
-      // 刷新数据
       fetchWalletInfo()
+      // Refresh list
+      page.value = 1
+      transactions.value = []
+      finished.value = false
+      loadTransactions()
     } else {
       showFailToast(res.message || '提现失败')
     }
@@ -260,224 +346,437 @@ async function confirmWithdraw() {
     withdrawing.value = false
   }
 }
-
-// 充值
-function handleRecharge() {
-  showToast('充值功能开发中...')
-}
-
-// 格式化时间
-function formatTime(time) {
-  if (!time) return ''
-  return dayjs(time).format('MM-DD HH:mm')
-}
-
-// 获取金额样式类
-function getAmountClass(type) {
-  if (type === 'INCOME' || type === 'REFUND') return 'income'
-  if (type === 'EXPENSE') return 'expense'
-  return ''
-}
-
-// 获取金额前缀
-function getAmountPrefix(type) {
-  if (type === 'INCOME' || type === 'REFUND') return '+'
-  if (type === 'EXPENSE') return '-'
-  return ''
-}
-
-// 返回
-function goBack() {
-  router.back()
-}
-
-onMounted(() => {
-  fetchWalletInfo()
-  // 也可以在这里手动加载第一页流水
-  loadTransactions()
-})
 </script>
 
 <style lang="scss" scoped>
 .wallet-page {
   min-height: 100vh;
-  background: $bg-color;
+  background: $void;
+  color: $foreground;
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 40px;
+}
+
+.wallet-header {
+  background: linear-gradient(180deg, rgba($void-light, 0.95) 0%, rgba($void, 0.95) 100%);
+  padding: $space-4;
+  padding-top: calc($space-4 + env(safe-area-inset-top));
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 10;
+  
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $space-6;
+    
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba($foreground, 0.1);
+      border: 1px solid rgba($foreground, 0.1);
+      color: $foreground;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.2s;
+      
+      &:hover {
+        background: $accent-1;
+        border-color: $accent-1;
+      }
+    }
+    
+    .header-title {
+      font-family: $font-heading;
+      font-size: $text-lg;
+      font-weight: 700;
+    }
+    
+    .header-spacer {
+      width: 40px;
+    }
+  }
 }
 
 .balance-card {
-  margin: 16px;
-  padding: 24px;
-  background: linear-gradient(135deg, $primary-color 0%, $primary-light 100%);
-  border-radius: $radius-xl;
-  color: #fff;
+  background: linear-gradient(135deg, $accent-5, darken($accent-5, 20%));
+  border-radius: $radius-2xl;
+  padding: $space-6;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba($accent-5, 0.4);
+  border: 1px solid rgba($foreground, 0.2);
   
-  .balance-info {
-    margin-bottom: 20px;
+  .card-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    @include pattern-dots($foreground, 20px);
+    opacity: 0.1;
+  }
+  
+  .balance-label {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    color: rgba($foreground, 0.8);
+    font-size: $text-sm;
+    margin-bottom: $space-2;
+  }
+  
+  .balance-amount {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: $space-6;
     
-    .label {
-      font-size: 13px;
-      opacity: 0.9;
-      margin-bottom: 8px;
+    .currency {
+      font-size: $text-xl;
+      font-weight: 700;
+      margin-right: 4px;
     }
     
-    .amount {
-      .value {
-        font-family: $font-family-number;
-        font-size: 40px;
-        font-weight: 700;
-      }
-    }
-    
-    .frozen {
-      font-size: 12px;
-      opacity: 0.8;
-      margin-top: 8px;
+    .amount-value {
+      font-family: $font-number;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
     }
   }
   
-  .actions {
+  .balance-meta {
     display: flex;
-    gap: 12px;
+    gap: $space-8;
+    border-top: 1px solid rgba($foreground, 0.1);
+    padding-top: $space-4;
     
-    .van-button {
-      flex: 1;
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
       
-      &.van-button--plain {
-        color: #fff;
-        border-color: rgba(255,255,255,0.5);
-        background: transparent;
+      .label {
+        font-size: 11px;
+        color: rgba($foreground, 0.6);
+      }
+      
+      .value {
+        font-family: $font-number;
+        font-size: $text-lg;
+        font-weight: 600;
       }
     }
   }
 }
 
-.stats-row {
+.wallet-actions {
   display: flex;
-  margin: 0 16px;
-  padding: 16px;
-  background: #fff;
-  border-radius: $radius-lg;
+  gap: $space-4;
+  margin-top: -24px;
+  padding: 0 $space-2;
+  position: relative;
+  z-index: 2;
   
-  .stat-item {
+  .action-btn {
     flex: 1;
+    height: 50px;
+    
+    &.recharge-btn {
+      box-shadow: 0 4px 15px rgba($accent-1, 0.4);
+    }
+    
+    &.withdraw-btn {
+      background: rgba($void, 0.8);
+      backdrop-filter: blur(10px);
+    }
+  }
+}
+
+.wallet-content {
+  padding: $space-5;
+  margin-top: $space-4;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-3;
+  margin-bottom: $space-6;
+  
+  .stat-card {
+    background: rgba($void-light, 0.5);
+    border: 1px solid rgba($foreground, 0.1);
+    border-radius: $radius-lg;
+    padding: $space-3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
+    gap: $space-2;
+    transition: transform 0.2s;
+    
+    &:hover {
+      transform: translateY(-2px);
+      background: rgba($void-light, 0.8);
+    }
+    
+    .icon {
+      font-size: 20px;
+      margin-bottom: 2px;
+    }
+    
+    .label {
+      font-size: 11px;
+      color: rgba($foreground, 0.5);
+    }
     
     .value {
-      display: block;
-      font-family: $font-family-number;
-      font-size: 18px;
-      font-weight: 600;
-      color: $text-primary;
+      font-family: $font-number;
+      font-size: 14px;
+      font-weight: 700;
+      color: $foreground;
+    }
+    
+    &.income .value { color: $accent-2; }
+    &.expense .value { color: $foreground; }
+    &.refund .value { color: $accent-3; }
+  }
+}
+
+.transactions-section {
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-4;
+    
+    h3 {
+      font-family: $font-heading;
+      font-size: $text-lg;
+      font-weight: 700;
+      margin: 0;
+    }
+    
+    .filter {
+      font-size: $text-xs;
+      color: rgba($foreground, 0.5);
+    }
+  }
+}
+
+.trans-item {
+  display: flex;
+  align-items: center;
+  padding: $space-4;
+  background: rgba($void-light, 0.4);
+  margin-bottom: $space-2;
+  border-radius: $radius-xl;
+  border: 1px solid rgba($foreground, 0.05);
+  transition: all 0.2s;
+  animation: slideUp 0.3s ease-out backwards;
+  
+  &:hover {
+    background: rgba($void-light, 0.6);
+    transform: translateX(4px);
+  }
+  
+  .trans-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-right: $space-3;
+    flex-shrink: 0;
+    
+    &.type-income {
+      background: rgba($accent-2, 0.15);
+      color: $accent-2;
+    }
+    
+    &.type-expense {
+      background: rgba($foreground, 0.1);
+      color: $foreground;
+    }
+  }
+  
+  .trans-info {
+    flex: 1;
+    min-width: 0;
+    
+    .trans-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 4px;
       
-      &.refund {
-        color: #FF9800;
+      .trans-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: $foreground;
+      }
+      
+      .trans-amount {
+        font-family: $font-number;
+        font-size: 16px;
+        font-weight: 700;
+        
+        &.text-income { color: $accent-2; }
+        &.text-expense { color: $foreground; }
       }
     }
     
-    .label {
-      font-size: 12px;
-      color: $text-secondary;
-    }
-    
-    &:not(:last-child) {
-      border-right: 1px solid $border-color;
-    }
-  }
-}
-
-.transaction-section {
-  margin-top: 16px;
-  
-  .section-header {
-    padding: 16px;
-    
-    h3 {
-      font-size: 16px;
-      font-weight: 600;
-      color: $text-primary;
-    }
-  }
-}
-
-.transaction-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px;
-  background: #fff;
-  margin-bottom: 1px;
-  
-  .info {
-    .title-row {
+    .trans-sub {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    
-    h4 {
-      font-size: 14px;
-      color: $text-primary;
-    }
-    
-    p {
-      font-size: 12px;
-      color: $text-secondary;
-    }
-  }
-  
-  .amount {
-    font-family: $font-family-number;
-    font-size: 16px;
-    font-weight: 600;
-    
-    &.income {
-      color: $success-dark;
-    }
-    
-    &.expense {
-      color: $text-primary;
-    }
-  }
-}
-
-.withdraw-form {
-  padding: 20px;
-  
-  .hint {
-    font-size: 12px;
-    color: $text-secondary;
-    margin: 8px 0 20px;
-    padding-left: 16px;
-  }
-  
-  .withdraw-type {
-    margin-bottom: 24px;
-    
-    .van-radio {
-      margin-bottom: 12px;
       
-      .type-icon {
-        font-size: 20px;
-        margin-right: 8px;
+      .trans-time {
+        font-size: 12px;
+        color: rgba($foreground, 0.4);
+      }
+      
+      .trans-tag {
+        font-size: 10px;
+        color: $accent-3;
+        background: rgba($accent-3, 0.1);
+        padding: 2px 6px;
+        border-radius: 4px;
       }
     }
   }
 }
 
 .empty-state {
-  padding: 60px 20px;
   text-align: center;
+  padding: $space-12 0;
   
-  .empty-icon {
+  .empty-emoji {
     font-size: 48px;
-    margin-bottom: 12px;
+    margin-bottom: $space-4;
+    display: block;
+    opacity: 0.5;
   }
   
-  .empty-text {
-    color: $text-secondary;
-    font-size: 14px;
+  p {
+    color: rgba($foreground, 0.4);
   }
+}
+
+// Withdraw Sheet
+.withdraw-sheet {
+  padding: $space-6;
+  background: $void-light;
+  
+  .sheet-input {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid rgba($foreground, 0.1);
+    padding: $space-4 0;
+    margin: $space-4 0;
+    
+    .currency {
+      font-size: 24px;
+      font-weight: 700;
+      margin-right: $space-2;
+    }
+    
+    input {
+      background: transparent;
+      border: none;
+      font-family: $font-number;
+      font-size: 36px;
+      font-weight: 700;
+      color: $foreground;
+      width: 100%;
+      outline: none;
+      
+      &::placeholder {
+        color: rgba($foreground, 0.2);
+      }
+    }
+  }
+  
+  .sheet-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: $text-sm;
+    color: rgba($foreground, 0.5);
+    margin-bottom: $space-8;
+    
+    .all-btn {
+      color: $accent-2;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  }
+  
+  .pay-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-4;
+    margin-bottom: $space-8;
+    
+    .method-item {
+      background: rgba($foreground, 0.05);
+      border: 2px solid transparent;
+      padding: $space-4;
+      border-radius: $radius-lg;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: $space-2;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+      
+      .icon { font-size: 24px; }
+      span { font-size: 14px; font-weight: 600; }
+      
+      .check {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 16px;
+        height: 16px;
+        background: $accent-2;
+        border-radius: 50%;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $void;
+        opacity: 0;
+        transform: scale(0);
+        transition: all 0.2s;
+      }
+      
+      &.active {
+        background: rgba($accent-2, 0.1);
+        border-color: $accent-2;
+        
+        .check {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    }
+  }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 </style>

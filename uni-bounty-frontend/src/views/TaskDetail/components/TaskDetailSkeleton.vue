@@ -41,7 +41,7 @@
 
 .map-skeleton {
   height: 200px;
-  background: $navy-color;
+  background: $void-light;
 }
 
 .card-skeleton {

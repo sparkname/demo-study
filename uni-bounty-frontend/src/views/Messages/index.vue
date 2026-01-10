@@ -408,6 +408,7 @@ onMounted(() => {
 .messages-page {
   min-height: 100vh;
   background: $bg-color;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 // 修复 Tabs 滚动消失问题
@@ -415,31 +416,58 @@ onMounted(() => {
   position: sticky;
   top: 46px; // nav-bar 高度
   z-index: 99;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba($void-light, 0.95);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba($foreground, 0.1);
+
+  :deep(.van-tab) {
+    color: rgba($foreground, 0.6);
+    font-weight: 500;
+    
+    &.van-tab--active {
+      color: $accent-1;
+      font-weight: 700;
+    }
+  }
+
+  :deep(.van-tabs__nav) {
+    background: transparent;
+  }
 }
 
 .read-all {
   font-size: 14px;
-  color: $primary-color;
+  color: $accent-2;
+  font-weight: 600;
 }
 
 .message-item {
   display: flex;
   padding: 16px;
-  background: #fff;
-  margin-bottom: 1px;
+  background: #2D1B4E; // Solid dark background
+  margin-bottom: 8px; // 增加间距
+  border-radius: 12px; // 圆角
+  margin-left: 12px;
+  margin-right: 12px;
   position: relative;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  
+  &:active {
+    transform: scale(0.98);
+  }
   
   &.unread {
-    background: #FFFBF5;
+    background: #3D2B5E; // Solid dark purple
+    border-color: #FF3AF2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
   
   .icon {
     width: 44px;
     height: 44px;
-    background: $bg-color;
+    background: rgba(255,255,255, 0.1);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -456,20 +484,21 @@ onMounted(() => {
     .title {
       font-size: 15px;
       font-weight: 600;
-      color: $text-primary;
+      color: #fff; // 强制白色
       margin-bottom: 6px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5); // 增加阴影
     }
     
     .text {
       font-size: 13px;
-      color: $text-secondary;
+      color: rgba(255,255,255, 0.9); // 提高亮度和对比度
       line-height: 1.5;
       margin-bottom: 6px;
     }
     
     .time {
       font-size: 12px;
-      color: $text-placeholder;
+      color: rgba(255,255,255, 0.6);
     }
   }
   
@@ -487,11 +516,17 @@ onMounted(() => {
   .empty-icon {
     font-size: 64px;
     margin-bottom: 16px;
+    animation: float 3s ease-in-out infinite;
   }
   
   .empty-text {
-    color: $text-secondary;
+    color: rgba($foreground, 0.5);
     font-size: 14px;
   }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 </style>

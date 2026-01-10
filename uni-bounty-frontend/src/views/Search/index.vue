@@ -199,68 +199,128 @@ onMounted(() => {
 .search-page {
   min-height: 100vh;
   background: $bg-color;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .search-header {
   display: flex;
   align-items: center;
-  background: #fff;
-  padding-top: env(safe-area-inset-top);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba($void-light, 0.95);
+  backdrop-filter: blur(20px);
+  padding: $space-2 $space-4;
+  padding-top: calc($space-2 + env(safe-area-inset-top));
+  border-bottom: 1px solid rgba($foreground, 0.1);
   
   .back-btn {
-    padding: 12px;
-    padding-left: 16px;
+    padding: 8px 12px 8px 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: $text-primary;
+    color: $foreground;
   }
   
-  .van-search {
+  :deep(.van-search) {
     flex: 1;
+    padding: 0;
+    background: transparent;
+    
+    .van-search__content {
+      background: rgba($foreground, 0.1);
+      border-radius: $radius-full;
+      padding-left: 12px;
+    }
+
+    .van-field__left-icon {
+      color: rgba($foreground, 0.6);
+    }
+    
+    .van-field__control {
+      color: $foreground;
+      
+      &::placeholder {
+        color: rgba($foreground, 0.4);
+      }
+    }
+    
+    .van-search__action {
+      color: $accent-2;
+      padding-left: 12px;
+      
+      &:active {
+        background: transparent;
+        opacity: 0.7;
+      }
+    }
   }
 }
 
 .search-suggest {
-  padding: 16px;
+  padding: $space-5;
   
   .section-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 14px;
-    font-weight: 600;
-    color: $text-primary;
-    margin-bottom: 12px;
+    font-family: $font-heading;
+    font-size: $text-lg;
+    font-weight: 700;
+    color: $accent-3;
+    margin-bottom: $space-4;
+    text-shadow: $text-shadow-xs;
     
     .clear {
-      font-size: 12px;
+      font-size: $text-xs;
       font-weight: 400;
-      color: $text-secondary;
+      color: rgba($foreground, 0.5);
+      cursor: pointer;
+      text-shadow: none;
+      
+      &:hover {
+        color: $accent-1;
+      }
     }
   }
   
   .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: $space-2;
     
     .tag {
-      padding: 8px 16px;
-      font-size: 13px;
-      color: $text-secondary;
-      background: #fff;
-      border-radius: 16px;
+      padding: 6px 16px;
+      font-size: $text-sm;
+      font-weight: 500;
+      color: $foreground;
+      background: rgba($foreground, 0.05);
+      border: 1px solid rgba($foreground, 0.1);
+      border-radius: $radius-full;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      
+      &:hover {
+        background: rgba($accent-2, 0.15);
+        border-color: $accent-2;
+        color: $accent-2;
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
     }
   }
   
   .history-search {
-    margin-top: 24px;
+    margin-top: $space-8;
   }
 }
 
 .search-results {
-  padding-top: 8px;
+  padding: $space-4;
+  padding-bottom: 30px;
 }
 
 .empty-state {
@@ -270,12 +330,18 @@ onMounted(() => {
   .empty-icon {
     font-size: 64px;
     margin-bottom: 16px;
+    animation: float 3s ease-in-out infinite;
   }
   
   .empty-text {
-    color: $text-secondary;
-    font-size: 14px;
+    color: rgba($foreground, 0.5);
+    font-size: $text-base;
     line-height: 1.6;
   }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 </style>

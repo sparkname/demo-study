@@ -647,8 +647,19 @@ onMounted(() => {
 <style lang="scss" scoped>
 .task-detail {
   min-height: 100vh;
-  background: $bg-color;
+  background: $void;
   padding-bottom: 90px;
+  position: relative;
+  
+  // Background Pattern
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    @include pattern-dots($accent-5, 20px);
+    opacity: 0.05;
+    pointer-events: none;
+  }
 }
 
 // 导航栏
@@ -675,11 +686,12 @@ onMounted(() => {
 .map-section {
   position: relative;
   height: 240px;
-  background: #E5E5EA; // System Gray 5
+  height: 240px;
+  background: #2c2c2e; // Dark gray
   // grid pattern
   background-image: 
-    linear-gradient(#D1D1D6 1px, transparent 1px),
-    linear-gradient(90deg, #D1D1D6 1px, transparent 1px);
+    linear-gradient(#3a3a3c 1px, transparent 1px),
+    linear-gradient(90deg, #3a3a3c 1px, transparent 1px);
   background-size: 40px 40px;
   
   .map-placeholder {
@@ -738,12 +750,13 @@ onMounted(() => {
         top: -10px;
         left: 50%;
         transform: translateX(-50%);
-        background: $primary-color;
+        background: $accent-1;
         color: #fff;
         font-size: 10px;
-        padding: 2px 8px;
+        padding: 4px 10px;
         border-radius: 10px;
         white-space: nowrap;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
       }
     }
   }
@@ -762,9 +775,12 @@ onMounted(() => {
 
 // 核心信息卡片
 .main-card {
-  padding: 20px;
-  background: #fff;
-  border-radius: $radius-lg;
+  padding: 24px;
+  background: rgba($void-light, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba($foreground, 0.1);
+  border-radius: $radius-xl;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   
   .card-header-row {
     display: flex;
@@ -786,16 +802,20 @@ onMounted(() => {
     
     .status-badge {
       font-size: 12px;
-      font-weight: 600;
-      color: $primary-color;
+      font-weight: 700;
+      color: $accent-2;
     }
   }
   
   .task-title {
-    font-size: 22px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 800;
     line-height: 1.3;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff, rgba(255,255,255,0.8));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
   
   .bounty-row {
@@ -804,7 +824,8 @@ onMounted(() => {
     align-items: flex-end;
     
     .price-tag {
-      color: $bounty-color;
+      color: $accent-3;
+      text-shadow: 0 0 10px rgba($accent-3, 0.4);
       
       .symbol { font-size: 18px; font-weight: 600; margin-right: 2px; }
       .value { font-size: 32px; font-weight: 700; font-family: $font-family-number; letter-spacing: -1px; }
@@ -820,9 +841,11 @@ onMounted(() => {
 
 // 描述卡片
 .desc-card {
-  padding: 20px;
-  background: #fff;
-  border-radius: $radius-lg;
+  padding: 24px;
+  background: rgba($void-light, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba($foreground, 0.1);
+  border-radius: $radius-xl;
   
   .section-title {
     font-size: 17px;
@@ -869,9 +892,11 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px;
-  background: #fff;
-  border-radius: $radius-lg;
+  padding: 20px;
+  background: rgba($void-light, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba($foreground, 0.1);
+  border-radius: $radius-xl;
   
   .p-left {
     display: flex;
@@ -903,9 +928,11 @@ onMounted(() => {
 
 // 元数据卡
 .meta-card {
-  padding: 0 20px; // remove top/bottom padding for list look
-  background: #fff;
-  border-radius: $radius-lg;
+  padding: 0 24px; // remove top/bottom padding for list look
+  background: rgba($void-light, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba($foreground, 0.1);
+  border-radius: $radius-xl;
   
   .meta-row {
     display: flex;
@@ -925,6 +952,9 @@ onMounted(() => {
 .action-bar {
   position: fixed;
   bottom: 0;
+  background: rgba($void-light, 0.9);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba($foreground, 0.1);
   left: 0;
   right: 0;
   padding: 12px 16px;
@@ -947,15 +977,15 @@ onMounted(() => {
       gap: 4px;
       
       .icon-circle {
-        width: 40px;
-        height: 40px;
-        background: #F2F2F7;
+        width: 44px;
+        height: 44px;
+        background: rgba($foreground, 0.1);
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 20px;
-        color: $text-primary;
+        color: $foreground;
         transition: all 0.2s ease;
         
         &.favorited {
@@ -983,8 +1013,8 @@ onMounted(() => {
     transition: transform 0.2s;
     
     &:active { transform: scale(0.97); }
-    &.btn-disabled { background: $text-disabled; box-shadow: none; }
-    &.btn-grabbed { background: $text-disabled; }
+    &.btn-disabled { background: rgba($foreground, 0.4); box-shadow: none; }
+    &.btn-grabbed { background: rgba($foreground, 0.4); }
   }
 }
 

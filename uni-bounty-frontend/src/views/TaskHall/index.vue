@@ -1,131 +1,248 @@
 <template>
   <div class="task-hall">
-    <!-- 吸顶头部 -->
-    <div class="header glass-effect">
-      <div class="header-top">
-        <h1 class="ios-title-lg">校园悬赏</h1>
-        <!-- 校区筛选 -->
-        <div class="campus-filter" @click="showCampusPicker = true">
-          <span>{{ currentCampus || '全部校区' }}</span>
-          <van-icon name="arrow-down" />
+    <!-- Floating Decorations -->
+    <FloatingDecorations :count="10" :seed="123" />
+    
+    <!-- Header -->
+    <header class="hall-header">
+      <div class="header-pattern"></div>
+      
+      <div class="header-main">
+        <div class="header-title">
+          <h1 class="heading-xl text-gradient">校园悬赏</h1>
+          <span class="title-emoji animate-wiggle">🎯</span>
         </div>
+        
+        <!-- Campus Filter -->
+        <button class="campus-btn" @click="showCampusPicker = true">
+          <span>{{ currentCampus || '全部校区' }}</span>
+          <span class="campus-arrow">▼</span>
+        </button>
       </div>
       
-      <!-- 搜索栏 -->
+      <!-- Search Bar -->
       <div class="search-bar" @click="goToSearch">
-        <van-icon name="search" />
-        <span class="placeholder">搜索任务、快递、代买...</span>
-        <div class="message-btn" @click.stop="goToMessages">
-          <span class="icon">🔔</span>
-          <span v-if="unreadCount" class="badge">{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
-        </div>
+        <span class="search-icon">🔍</span>
+        <span class="search-placeholder">搜索任务、快递、代买...</span>
+        <button class="message-btn" @click.stop="goToMessages">
+          <span>🔔</span>
+          <span v-if="unreadCount" class="message-badge">
+            {{ unreadCount > 99 ? '99+' : unreadCount }}
+          </span>
+        </button>
       </div>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs-container">
+      <div class="tabs-scroll">
+        <button
+          v-for="(tab, index) in tabList"
+          :key="tab.name"
+          :class="['tab-btn', { 'tab-btn--active': activeTab === tab.name }]"
+          :style="{ '--tab-color': tabColors[index % tabColors.length] }"
+          @click="onTabChange(tab.name)"
+        >
+          <span class="tab-icon">{{ tab.icon }}</span>
+          <span class="tab-label">{{ tab.title }}</span>
+        </button>
+      </div>
+      <div class="tabs-indicator" :style="indicatorStyle"></div>
     </div>
 
-    <!-- Tab 切换 -->
-    <van-tabs 
-      v-model:active="activeTab" 
-      active-color="#0066FF"
-      title-active-color="#1D1D1F"
-      title-inactive-color="#86868B"
-      background="transparent"
-      class="glass-tabs sticky-tabs"
-      @change="onTabChange"
-    >
-      <van-tab title="推荐" name="recommend" />
-      <van-tab title="最新发布" name="createTime" />
-      <van-tab title="赏金最高" name="bounty" />
-      <van-tab title="附近" name="nearby" />
-    </van-tabs>
-
-    <!-- 任务列表 -->
-    <van-pull-refresh v-model="refreshing" @refresh="onRefresh">
-      <!-- 骨架屏 - 首次加载时显示 -->
+    <!-- Task List -->
+    <div class="task-list" ref="listRef" @scroll="handleScroll">
+      <!-- Skeleton Loading -->
       <template v-if="firstLoading">
-        <TaskCardSkeleton v-for="i in 5" :key="i" />
+        <div v-for="i in 5" :key="i" class="task-skeleton">
+          <div class="skeleton-header">
+            <div class="skeleton-avatar"></div>
+            <div class="skeleton-info">
+              <div class="skeleton-line skeleton-line--short"></div>
+              <div class="skeleton-line skeleton-line--long"></div>
+            </div>
+          </div>
+          <div class="skeleton-content">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-line--medium"></div>
+          </div>
+        </div>
       </template>
-      
-      <!-- 空状态 -->
+
+      <!-- Empty State -->
       <div v-else-if="taskList.length === 0" class="empty-state">
-        <div class="empty-icon">🏖️</div>
-        <p class="empty-text">暂无悬赏任务<br/>去喝杯咖啡吧 ☕️</p>
-        <van-button 
-          type="primary" 
-          round 
-          class="empty-action"
-          @click="onRefresh"
-        >
-          刷新看看
-        </van-button>
+        <span class="empty-icon animate-float">🏖️</span>
+        <h3 class="empty-title">暂无悬赏任务</h3>
+        <p class="empty-text">去喝杯咖啡吧 ☕️</p>
+        <MaxButton @click="onRefresh">刷新看看</MaxButton>
       </div>
-      
-      <!-- 任务列表 -->
-      <van-list
-        v-else
-        v-model:loading="loading"
-        :finished="finished"
-        finished-text="没有更多任务啦 ~"
-        @load="loadMore"
-      >
-        <!-- 任务卡片 -->
-        <TaskCard
+
+      <!-- Task Cards -->
+      <template v-else>
+        <div
           v-for="(task, index) in taskList"
           :key="task.id"
-          :task="task"
-          :index="index"
-          @click="goToDetail(task.id)"
-        />
-      </van-list>
-    </van-pull-refresh>
+          :class="['task-card', `task-card--${cardColors[index % cardColors.length]}`]"
+          :style="{ 
+            animationDelay: `${index * 0.1}s`
+          }"
+          @click.stop="goToDetail(task.id || task.taskId)"
+        >
+          <div class="card-pattern"></div>
+          
+          <!-- Card Header -->
+          <div class="card-header">
+            <div class="card-user">
+              <MaxAvatar 
+                :src="task.publisherAvatar || task.publisher?.avatar" 
+                :alt="task.publisherName || task.publisher?.nickname"
+                size="sm"
+                :color="cardColors[index % cardColors.length]"
+              />
+              <div class="user-info">
+                <span class="user-name">{{ task.publisherName || task.publisher?.nickname || '匿名用户' }}</span>
+                <span class="post-time">{{ formatTime(task.createTime) }}</span>
+              </div>
+            </div>
+            
+            <!-- Bounty -->
+            <div class="card-bounty">
+              <span class="bounty-label">赏金</span>
+              <span class="bounty-value">¥{{ task.bounty }}</span>
+            </div>
+          </div>
+          
+          <!-- Card Content -->
+          <div class="card-content">
+            <h3 class="card-title ellipsis-2">{{ task.title }}</h3>
+            <p v-if="task.description" class="card-desc ellipsis-2">
+              {{ task.description }}
+            </p>
+          </div>
+          
+          <!-- Card Footer -->
+          <div class="card-footer">
+            <div class="card-tags">
+              <MaxBadge 
+                :color="getCategoryColor(task.category)" 
+                size="sm"
+                variant="outline"
+              >
+                {{ getCategoryLabel(task.category) }}
+              </MaxBadge>
+              <MaxBadge 
+                v-if="task.isUrgent" 
+                color="orange" 
+                size="sm"
+                icon="🔥"
+              >
+                加急
+              </MaxBadge>
+            </div>
+            
+            <div class="card-meta">
+              <span v-if="task.distance" class="meta-item">
+                📍 {{ formatDistance(task.distance) }}
+              </span>
+              <span class="meta-item">
+                👁️ {{ task.viewCount || 0 }}
+              </span>
+            </div>
+          </div>
+          
+          <!-- Decorations -->
+          <span class="card-deco card-deco--1">✨</span>
+          <span class="card-deco card-deco--2">💫</span>
+        </div>
+        
+        <!-- Loading More -->
+        <div v-if="loading" class="loading-more">
+          <span class="loading-emoji">✨</span>
+          <span class="loading-emoji">💫</span>
+          <span class="loading-emoji">⚡</span>
+          <span class="loading-text">加载中...</span>
+        </div>
+        
+        <!-- Finished -->
+        <div v-else-if="finished" class="load-finished">
+          <span>🎉</span>
+          <span>没有更多任务啦 ~</span>
+          <span>🎉</span>
+        </div>
+      </template>
+    </div>
 
-    <!-- 校区选择器 -->
-    <van-action-sheet
-      v-model:show="showCampusPicker"
-      :actions="campusOptions"
-      cancel-text="取消"
-      @select="onCampusSelect"
-    />
+    <!-- Campus Picker Popup -->
+    <MaxPopup v-model="showCampusPicker" title="选择校区" position="bottom">
+      <div class="campus-list">
+        <button
+          v-for="campus in campusOptions"
+          :key="campus.value"
+          :class="['campus-option', { 'campus-option--active': currentCampus === campus.value }]"
+          @click="onCampusSelect(campus)"
+        >
+          <span>{{ campus.name }}</span>
+          <span v-if="currentCampus === campus.value" class="check-icon">✓</span>
+        </button>
+      </div>
+    </MaxPopup>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onActivated } from 'vue'
+import { ref, computed, onMounted, onActivated, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import { showToast } from 'vant'
 import { useUserStore } from '@/stores/user'
 import { useTaskStore } from '@/stores/task'
 import { taskApi } from '@/api/task'
 import { geoApi, getCurrentLocation, formatDistance } from '@/api/geo'
 import { recommendApi } from '@/api/recommend'
-import TaskCard from './components/TaskCard.vue'
-import TaskCardSkeleton from './components/TaskCardSkeleton.vue'
+import { MaxButton, MaxBadge, MaxAvatar, MaxPopup, FloatingDecorations } from '@/components/ui'
+import dayjs from 'dayjs'
+import relativeTime from 'dayjs/plugin/relativeTime'
+import 'dayjs/locale/zh-cn'
+
+dayjs.extend(relativeTime)
+dayjs.locale('zh-cn')
 
 const router = useRouter()
 const userStore = useUserStore()
 const taskStore = useTaskStore()
 
-// 状态
-const activeTab = ref('recommend') // 默认推荐Tab
+// State
+const activeTab = ref('recommend')
 const refreshing = ref(false)
 const loading = ref(false)
 const finished = ref(false)
-const firstLoading = ref(true) // 首次加载标记
-const isTabSwitching = ref(false) // Tab切换标记
+const firstLoading = ref(true)
+const isTabSwitching = ref(false)
 const showCampusPicker = ref(false)
 const currentCampus = ref('')
-const hasInitialized = ref(false) // 防止重复初始化
+const hasInitialized = ref(false)
+const listRef = ref(null)
 
-// LBS 状态
-const userLocation = ref(null) // { latitude, longitude }
+// LBS State
+const userLocation = ref(null)
 const locationError = ref('')
-const nearbyList = ref([]) // 附近任务列表
-const recommendList = ref([]) // 推荐任务列表
+const nearbyList = ref([])
+const recommendList = ref([])
 
-// 任务列表
+// Computed
 const taskList = computed(() => taskStore.taskList)
 const unreadCount = computed(() => userStore.unreadCount)
 
-// 校区选项
+// Tab configuration
+const tabList = [
+  { name: 'recommend', title: '推荐', icon: '⭐' },
+  { name: 'createTime', title: '最新', icon: '🆕' },
+  { name: 'bounty', title: '高赏', icon: '💰' },
+  { name: 'nearby', title: '附近', icon: '📍' }
+]
+
+const tabColors = ['#FF3AF2', '#00F5D4', '#FFE600', '#FF6B35', '#7B2FFF']
+const cardColors = ['pink', 'cyan', 'yellow', 'orange', 'purple']
+
+// Campus options
 const campusOptions = [
   { name: '全部校区', value: '' },
   { name: '紫荆公寓', value: '紫荆公寓' },
@@ -134,7 +251,38 @@ const campusOptions = [
   { name: '东区宿舍', value: '东区宿舍' }
 ]
 
-// ============ 加载推荐任务 ============
+// Indicator style
+const indicatorStyle = computed(() => {
+  const index = tabList.findIndex(t => t.name === activeTab.value)
+  return {
+    left: `${index * 25}%`,
+    backgroundColor: tabColors[index % tabColors.length]
+  }
+})
+
+// Category helpers
+const categoryMap = {
+  EXPRESS: { label: '快递代取', color: 'pink' },
+  FOOD: { label: '外卖代买', color: 'orange' },
+  STUDY: { label: '学习互助', color: 'purple' },
+  ERRANDS: { label: '跑腿代办', color: 'cyan' },
+  OTHER: { label: '其他', color: 'yellow' }
+}
+
+function getCategoryLabel(category) {
+  return categoryMap[category]?.label || '其他'
+}
+
+function getCategoryColor(category) {
+  return categoryMap[category]?.color || 'yellow'
+}
+
+function formatTime(time) {
+  if (!time) return ''
+  return dayjs(time).fromNow()
+}
+
+// Load recommended tasks
 async function loadRecommendedTasks() {
   loading.value = true
   try {
@@ -143,10 +291,9 @@ async function loadRecommendedTasks() {
       recommendList.value = res.data
       taskStore.setTasks(res.data, res.data.length)
     }
-    finished.value = true // 推荐不分页
+    finished.value = true
   } catch (error) {
     console.error('加载推荐失败:', error)
-    // 降级到热门
     const res = await recommendApi.getHotTasks(20)
     if (res.code === 200) {
       recommendList.value = res.data || []
@@ -159,12 +306,10 @@ async function loadRecommendedTasks() {
   }
 }
 
-// ============ 加载附近任务 ============
+// Load nearby tasks
 async function loadNearbyTasks() {
   loading.value = true
-  
   try {
-    // 获取用户位置
     if (!userLocation.value) {
       try {
         const loc = await getCurrentLocation()
@@ -172,8 +317,6 @@ async function loadNearbyTasks() {
         locationError.value = ''
       } catch (e) {
         locationError.value = e.message
-        showToast('获取位置失败: ' + e.message)
-        // 用默认位置（校园中心）
         userLocation.value = { latitude: 39.997, longitude: 116.327 }
       }
     }
@@ -181,15 +324,15 @@ async function loadNearbyTasks() {
     const res = await geoApi.getNearbyTasks(
       userLocation.value.latitude,
       userLocation.value.longitude,
-      3000,  // 3km 半径
-      30     // 最多30条
+      3000,
+      30
     )
     
     if (res.code === 200 && res.data) {
       nearbyList.value = res.data
       taskStore.setTasks(res.data, res.data.length)
     }
-    finished.value = true // 附近不分页
+    finished.value = true
   } catch (error) {
     console.error('加载附近任务失败:', error)
     finished.value = true
@@ -199,9 +342,8 @@ async function loadNearbyTasks() {
   }
 }
 
-// ============ 加载更多（常规分页） ============
+// Load more (pagination)
 async function loadMore() {
-  // 特殊模式不走这里
   if (activeTab.value === 'recommend') {
     return loadRecommendedTasks()
   }
@@ -209,7 +351,6 @@ async function loadMore() {
     return loadNearbyTasks()
   }
   
-  // 防止重复加载
   if (loading.value || finished.value) return
   
   loading.value = true
@@ -219,7 +360,7 @@ async function loadMore() {
       page: taskStore.page,
       pageSize: taskStore.pageSize,
       sortBy: activeTab.value,
-      campus: currentCampus.value || undefined, // 空字符串时不传此参数
+      campus: currentCampus.value || undefined,
       status: 'OPEN'
     })
     
@@ -227,80 +368,85 @@ async function loadMore() {
       const list = res.data.list || []
       const total = res.data.total || 0
       taskStore.appendTasks(list, total)
-      // 判断是否加载完成
       finished.value = list.length === 0 || taskStore.taskList.length >= total
     } else {
       finished.value = true
     }
   } catch (error) {
-    finished.value = true // 出错时也停止加载
+    finished.value = true
   } finally {
     loading.value = false
     firstLoading.value = false
   }
 }
 
-// 下拉刷新
+// Refresh
 async function onRefresh() {
-  // 先重置状态
   finished.value = false
   taskStore.resetList()
   await loadMore()
   refreshing.value = false
 }
 
-// Tab 切换 - 防抖处理
+// Tab change
 let tabSwitchTimer = null
 function onTabChange(name) {
-  if (isTabSwitching.value) return
+  if (isTabSwitching.value || activeTab.value === name) return
   
-  // 清除之前的定时器
-  if (tabSwitchTimer) {
-    clearTimeout(tabSwitchTimer)
-  }
+  if (tabSwitchTimer) clearTimeout(tabSwitchTimer)
   
   isTabSwitching.value = true
+  activeTab.value = name
   
   tabSwitchTimer = setTimeout(async () => {
-    // 不调用 setFilters 避免重复 resetList
     finished.value = false
+    loading.value = false
+    taskStore.page = 1
     taskStore.resetList()
     await loadMore()
     isTabSwitching.value = false
   }, 100)
 }
 
-// 校区筛选
+// Campus select
 function onCampusSelect(item) {
   currentCampus.value = item.value
   showCampusPicker.value = false
-  // 直接刷新，不调用 setFilters 避免重复 resetList
   finished.value = false
+  loading.value = false
+  taskStore.page = 1
   taskStore.resetList()
   loadMore()
 }
 
-// 跳转搜索页
+// Scroll handler
+function handleScroll(e) {
+  if (loading.value || finished.value) return
+  
+  const { scrollTop, scrollHeight, clientHeight } = e.target
+  if (scrollHeight - scrollTop - clientHeight < 100) {
+    loadMore()
+  }
+}
+
+// Navigation
 function goToSearch() {
   router.push('/search')
 }
 
-// 跳转消息页
 function goToMessages() {
   router.push('/messages')
 }
 
-// 跳转详情页
 function goToDetail(taskId) {
+  console.log('Go to detail:', taskId)
+  if (!taskId) return
   router.push(`/task/${taskId}`)
 }
 
-// 初始化加载
+// Initialize
 function initLoad() {
-  if (hasInitialized.value && taskList.value.length > 0) {
-    // 已经初始化过且有数据，不重复加载
-    return
-  }
+  if (hasInitialized.value && taskList.value.length > 0) return
   hasInitialized.value = true
   firstLoading.value = true
   finished.value = false
@@ -308,14 +454,11 @@ function initLoad() {
   loadMore()
 }
 
-// 组件挂载时加载
 onMounted(() => {
   initLoad()
 })
 
-// 从其他页面返回时 - 只在没有数据时才加载，避免无限刷新
 onActivated(() => {
-  // 如果列表为空且不在加载中，才触发加载
   if (taskList.value.length === 0 && !loading.value && !firstLoading.value) {
     finished.value = false
     loadMore()
@@ -326,157 +469,584 @@ onActivated(() => {
 <style lang="scss" scoped>
 .task-hall {
   min-height: 100vh;
-  background: $bg-color;
-  padding-bottom: 70px;
+  padding-bottom: 90px;
+  position: relative;
 }
 
-.header {
+// Header
+.hall-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  // background is handled by .glass-effect
-  padding: 12px 16px;
-  padding-top: calc(12px + env(safe-area-inset-top));
-  border-bottom: 0; // handled by glass-effect
+  padding: $space-4;
+  padding-top: calc($space-4 + env(safe-area-inset-top));
+  background: rgba($void-light, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: $border-base solid $accent-1;
+  overflow: hidden;
+
+  .header-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    @include pattern-stripes($accent-3, 45deg);
+    opacity: 0.1;
+    pointer-events: none;
+  }
 }
 
-// 修复 Tabs 滚动消失问题
-.sticky-tabs {
-  position: sticky;
-  top: calc(118px + env(safe-area-inset-top)); // header 高度
-  z-index: 99;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-}
-
-.header-top {
+.header-main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: $space-4;
+  position: relative;
+  z-index: 1;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+
+  h1 {
+    margin: 0;
+  }
+
+  .title-emoji {
+    font-size: $text-3xl;
+  }
+}
+
+.campus-btn {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  background: rgba($accent-1, 0.15);
+  border: 2px solid $accent-1;
+  border-radius: $radius-full;
+  color: $accent-1;
+  font-family: $font-heading;
+  font-size: $text-sm;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $accent-1;
+    color: $void;
+  }
+
+  .campus-arrow {
+    font-size: 10px;
+  }
 }
 
 .search-bar {
   display: flex;
   align-items: center;
-  background: rgba(118, 118, 128, 0.08); // Lighter styling
-  border-radius: 12px;
-  padding: 10px 12px;
-  transition: all 0.3s ease;
-  border: 1px solid transparent;
-  
-  &:active {
-    opacity: 0.8;
-    transform: scale(0.99);
-  }
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  background: rgba($void, 0.5);
+  border: $border-base solid $accent-2;
+  border-radius: $radius-full;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 1;
 
-  // Focus state simulation
   &:hover {
-    background: rgba(118, 118, 128, 0.12);
-    border-color: rgba(0, 102, 255, 0.1);
+    border-color: $accent-1;
+    box-shadow: $glow-cyan;
   }
-  
-  .van-icon {
-    color: $primary-color;
-    font-size: 18px;
+
+  .search-icon {
+    font-size: $text-lg;
   }
-  
-  .placeholder {
+
+  .search-placeholder {
     flex: 1;
-    margin-left: 6px;
-    color: $text-placeholder;
-    font-size: 14px;
-  }
-  
-  .message-btn {
-    position: relative;
-    padding: 0 4px;
-    margin-left: 8px;
-    
-    .icon {
-      font-size: 18px;
-    }
-    
-    .badge {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
-      font-size: 10px;
-      color: #fff;
-      background: $danger-color;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #fff;
-    }
+    color: rgba($foreground, 0.5);
+    font-size: $text-sm;
   }
 }
 
-.campus-filter {
-  display: inline-flex;
+.message-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  background: rgba($accent-1, 0.2);
+  border: 2px solid $accent-1;
+  border-radius: 50%;
+  display: flex;
   align-items: center;
-  padding: 6px 12px;
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  border-radius: 14px;
-  color: $primary-color;
-  font-size: 13px;
-  font-weight: 500;
-  
-  .van-icon {
-    margin-left: 4px;
-    font-size: 12px;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $accent-1;
+    transform: scale(1.1);
+  }
+
+  .message-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    background: $accent-4;
+    border: 2px solid $void;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    color: $foreground;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
-// Vant Tab 样式覆盖
-:deep(.van-tabs__wrap) {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+// Tabs
+.tabs-container {
+  position: sticky;
+  top: 120px;
+  z-index: 99;
+  background: rgba($void-light, 0.9);
+  backdrop-filter: blur(20px);
+  padding: $space-2 $space-4;
+  border-bottom: 2px solid rgba($foreground, 0.1);
 }
 
-:deep(.van-tabs__line) {
-  background: linear-gradient(90deg, #0066FF, #30ADFF);
-  width: 20px !important;
-  height: 4px !important;
-  border-radius: 4px;
-  bottom: 6px;
-  box-shadow: 0 2px 6px rgba(0, 102, 255, 0.3);
+.tabs-scroll {
+  display: flex;
+  position: relative;
 }
 
-:deep(.van-tab) {
-  font-size: 15px;
-  font-weight: 500;
-  color: $text-secondary;
-  transition: all 0.3s;
+.tab-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-3;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  .tab-icon {
+    font-size: $text-xl;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .tab-label {
+    font-family: $font-heading;
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba($foreground, 0.5);
+    transition: all 0.3s ease;
+  }
+
+  &--active {
+    .tab-icon {
+      transform: scale(1.2);
+    }
+
+    .tab-label {
+      color: var(--tab-color);
+    }
+  }
 }
 
-:deep(.van-tab--active) {
-  font-weight: 600;
-  font-size: 16px;
+.tabs-indicator {
+  position: absolute;
+  bottom: 0;
+  width: 25%;
+  height: 4px;
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 10px currentColor;
 }
 
+// Task List
+.task-list {
+  padding: $space-5;
+  padding-top: $space-8;
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+  position: relative;
+  z-index: 1;
+}
+
+// Skeleton
+.task-skeleton {
+  background: rgba($void-light, 0.6);
+  border: $border-base solid rgba($accent-5, 0.3);
+  border-radius: $radius-2xl;
+  padding: $space-5;
+  animation: pulse 1.5s ease-in-out infinite;
+
+  .skeleton-header {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    margin-bottom: $space-4;
+  }
+
+  .skeleton-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba($accent-5, 0.2);
+  }
+
+  .skeleton-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  .skeleton-line {
+    height: 12px;
+    background: rgba($accent-5, 0.2);
+    border-radius: 6px;
+
+    &--short { width: 40%; }
+    &--medium { width: 70%; }
+    &--long { width: 90%; }
+  }
+
+  .skeleton-content {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+// Empty State
 .empty-state {
-  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $space-16 $space-6;
   text-align: center;
-  
+
   .empty-icon {
     font-size: 80px;
-    margin-bottom: 16px;
+    margin-bottom: $space-6;
   }
-  
+
+  .empty-title {
+    font-family: $font-heading;
+    font-size: $text-2xl;
+    font-weight: 800;
+    color: $foreground;
+    @include text-shadow('sm');
+    margin-bottom: $space-2;
+  }
+
   .empty-text {
-    color: $text-secondary;
-    font-size: 14px;
+    color: rgba($foreground, 0.6);
+    margin-bottom: $space-6;
+  }
+}
+
+// Task Card
+.task-card {
+  position: relative;
+  background: rgba($void-light, 0.9);
+  backdrop-filter: blur(12px);
+  border: $border-base solid;
+  border-radius: $radius-2xl;
+  padding: $space-6 $space-5;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: slideUp 0.5s ease forwards;
+  opacity: 0;
+  overflow: visible;
+  z-index: 10;
+
+  .card-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    @include pattern-dots($accent-2, 20px);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .card-deco {
+    position: absolute;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+
+    &--1 {
+      top: -8px;
+      right: 12px;
+      font-size: 16px;
+    }
+
+    &--2 {
+      bottom: -8px;
+      left: 12px;
+      font-size: 14px;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-4px) scale(1.01) !important;
+
+    .card-deco {
+      opacity: 1;
+    }
+  }
+
+  // Color variants
+  &--pink {
+    border-color: $accent-1;
+    box-shadow: 4px 4px 0 $accent-3, 8px 8px 0 $accent-5;
+  }
+
+  &--cyan {
+    border-color: $accent-2;
+    box-shadow: 4px 4px 0 $accent-4, 8px 8px 0 $accent-1;
+  }
+
+  &--yellow {
+    border-color: $accent-3;
+    box-shadow: 4px 4px 0 $accent-1, 8px 8px 0 $accent-5;
+  }
+
+  &--orange {
+    border-color: $accent-4;
+    box-shadow: 4px 4px 0 $accent-2, 8px 8px 0 $accent-5;
+  }
+
+  &--purple {
+    border-color: $accent-5;
+    box-shadow: 4px 4px 0 $accent-1, 8px 8px 0 $accent-2;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $space-4;
+  position: relative;
+  z-index: 1;
+}
+
+.card-user {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .user-name {
+    font-family: $font-heading;
+    font-size: $text-base;
+    font-weight: 700;
+    color: $foreground;
+  }
+
+  .post-time {
+    font-size: $text-sm;
+    color: rgba($foreground, 0.6);
+  }
+}
+
+.card-bounty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: $space-3 $space-4;
+  background: rgba($accent-3, 0.2);
+  border: 3px solid $accent-3;
+  border-radius: $radius-xl;
+  min-width: 80px;
+
+  .bounty-label {
+    font-size: $text-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba($accent-3, 0.9);
+  }
+
+  .bounty-value {
+    font-family: $font-heading;
+    font-size: $text-2xl;
+    font-weight: 800;
+    color: $accent-3;
+    @include text-shadow('sm');
+  }
+}
+
+.card-content {
+  margin-bottom: $space-5;
+  position: relative;
+  z-index: 1;
+
+  .card-title {
+    font-family: $font-heading;
+    font-size: $text-xl;
+    font-weight: 800;
+    color: $foreground;
+    margin: 0 0 $space-3;
+    text-transform: uppercase;
+    @include text-shadow('sm');
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: $text-base;
+    color: rgba($foreground, 0.75);
     line-height: 1.6;
-    margin-bottom: 24px;
+    margin: 0;
+  }
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.card-tags {
+  display: flex;
+  gap: $space-2;
+  flex-wrap: wrap;
+}
+
+.card-meta {
+  display: flex;
+  gap: $space-4;
+
+  .meta-item {
+    font-size: $text-sm;
+    color: rgba($foreground, 0.6);
+  }
+}
+
+// Loading More
+.loading-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-6;
+
+  .loading-emoji {
+    font-size: $text-xl;
+    animation: bounce 0.8s ease-in-out infinite;
+
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.4s; }
+  }
+
+  .loading-text {
+    font-family: $font-heading;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgba($foreground, 0.6);
+    margin-left: $space-2;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.load-finished {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-3;
+  padding: $space-6;
+  font-family: $font-heading;
+  font-size: $text-sm;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba($foreground, 0.4);
+}
+
+// Campus Picker
+.campus-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.campus-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $space-4;
+  background: rgba($void, 0.5);
+  border: 2px solid transparent;
+  border-radius: $radius-xl;
+  font-family: $font-heading;
+  font-size: $text-base;
+  font-weight: 700;
+  color: $foreground;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: $accent-1;
+    background: rgba($accent-1, 0.1);
+  }
+
+  &--active {
+    border-color: $accent-2;
+    background: rgba($accent-2, 0.15);
+    color: $accent-2;
+  }
+
+  .check-icon {
+    color: $accent-2;
+    font-size: $text-lg;
   }
 }
 </style>

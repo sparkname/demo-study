@@ -1,181 +1,200 @@
 <template>
-  <div class="circle-page min-h-screen bg-void relative overflow-hidden font-body selection:bg-neon-pink selection:text-white">
-    <!-- JIT Safelist: 
-      border-neon-pink border-neon-cyan border-neon-yellow border-neon-orange border-neon-purple
-      bg-neon-pink bg-neon-cyan bg-neon-yellow bg-neon-orange bg-neon-purple
-      text-neon-pink text-neon-cyan text-neon-yellow text-neon-orange text-neon-purple
-    -->
+  <div class="circle-page">
+    <!-- Background Patterns -->
+    <div class="page-backdrop"></div>
+    <div class="pattern-overlay"></div>
+    
+    <!-- Floating Decorations -->
+    <FloatingDecorations :count="10" :seed="555" />
+    
+    <!-- Background Text -->
+    <div class="bg-text">COMMUNITY</div>
 
-    <!-- 背景图案 Global Patterns -->
-    <div class="fixed inset-0 pointer-events-none z-0 opacity-20" :style="bgPattern"></div>
-    <div class="fixed inset-0 pointer-events-none z-0 opacity-10 bg-[radial-gradient(circle_at_50%_50%,rgba(123,47,255,0.2),transparent_70%)]"></div>
-
-    <!-- 漂浮装饰 Floating Decorations -->
-    <div class="fixed top-20 left-10 text-6xl animate-float opacity-80 z-0 pointer-events-none">✨</div>
-    <div class="fixed top-40 right-10 text-5xl animate-wiggle opacity-80 z-0 pointer-events-none">🚀</div>
-    <div class="fixed bottom-32 left-8 text-7xl animate-spin-slow opacity-60 z-0 pointer-events-none">🌀</div>
-    <div class="fixed bottom-40 right-12 text-6xl animate-float-reverse opacity-70 z-0 pointer-events-none">👾</div>
-
-    <!-- 头部 -->
-    <div class="relative z-10 pt-20 pb-12 px-6 text-center">
-      <h1 class="font-display text-7xl md:text-8xl text-white tracking-wider mb-4 animate-pulse-glow"
-          style="text-shadow: 4px 4px 0px #7B2FFF, 8px 8px 0px #FF3AF2;">
-        COMMUNITY
+    <!-- Header -->
+    <header class="circle-header">
+      <div class="header-pattern"></div>
+      
+      <h1 class="heading-mega animate-pulse-glow">
+        <span class="text-gradient">COMMUNITY</span>
       </h1>
-      <p class="font-heading text-xl md:text-2xl text-neon-cyan font-bold tracking-widest uppercase bg-void-light/50 inline-block px-4 py-2 rounded-full border-2 border-neon-cyan backdrop-blur-sm -rotate-2">
-        失物 · 避雷 · 分享
+      <p class="header-tagline">
+        <span class="tagline-badge">🔍 失物</span>
+        <span class="tagline-divider">·</span>
+        <span class="tagline-badge">⚠️ 避雷</span>
+        <span class="tagline-divider">·</span>
+        <span class="tagline-badge">💡 分享</span>
       </p>
-    </div>
+    </header>
 
-    <!-- Tab 切换 -->
-    <div class="relative z-20 px-4 mb-12 overflow-x-auto no-scrollbar">
-      <div class="flex gap-4 min-w-max px-2 pb-4">
-        <div 
-          v-for="(tab, index) in tabs" 
+    <!-- Tab Switch -->
+    <div class="tabs-container">
+      <div class="tabs-scroll">
+        <button
+          v-for="(tab, index) in tabs"
           :key="tab.value"
-          class="group relative px-8 py-4 rounded-full border-4 cursor-pointer transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0"
-          :class="[
-            activeTab === tab.value 
-              ? `bg-white text-void border-${getAccentColor(index)} shadow-[4px_4px_0_#000]` 
-              : `bg-void-light/80 text-white border-${getAccentColor(index)} hover:bg-white/10`
-          ]"
+          :class="['tab-btn', { 'tab-btn--active': activeTab === tab.value }]"
+          :style="{ 
+            '--tab-color': tabColors[index % tabColors.length],
+            transform: `rotate(${(index % 3 - 1)}deg)`
+          }"
           @click="switchTab(tab.value)"
         >
-          <div class="flex items-center gap-3 font-heading font-black text-lg uppercase tracking-wider">
-            <span class="text-2xl group-hover:animate-bounce">{{ tab.icon }}</span>
-            <span>{{ tab.label }}</span>
-          </div>
-        </div>
+          <span class="tab-icon">{{ tab.icon }}</span>
+          <span class="tab-label">{{ tab.label }}</span>
+        </button>
       </div>
     </div>
 
-    <!-- 帖子列表 -->
-    <div class="relative z-10 px-4 md:px-8 pb-32 max-w-7xl mx-auto" v-loading="loading">
-      
+    <!-- Posts List -->
+    <div class="posts-container">
       <!-- Empty State -->
-      <div v-if="posts.length === 0 && !loading" class="text-center py-20 bg-void-light/30 rounded-3xl border-4 border-dashed border-neon-purple backdrop-blur-md">
-        <div class="text-9xl mb-6 animate-float">📭</div>
-        <p class="text-2xl font-heading text-white mb-8">这里空空如也！</p>
-        <van-button 
-          class="!border-4 !border-neon-yellow !bg-neon-pink !text-white !font-black !px-8 !h-14 !rounded-full !text-xl shadow-hard-2 hover:scale-105 transition-transform"
-          @click="goCreate"
-        >
-          发布第一条 / POST NOW
-        </van-button>
+      <div v-if="posts.length === 0 && !loading" class="empty-state">
+        <span class="empty-icon animate-float">📭</span>
+        <h3 class="empty-title">这里空空如也！</h3>
+        <p class="empty-text">成为第一个发帖的人吧</p>
+        <MaxButton @click="goCreate">
+          发布第一条
+        </MaxButton>
       </div>
 
-      <!-- Grid Layout -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
-        <div 
-          v-for="(post, index) in posts" 
-          :key="post.id" 
-          class="relative group"
-          :class="{ 'md:translate-y-12': index % 2 === 1 }"
+      <!-- Loading State -->
+      <div v-else-if="loading && posts.length === 0" class="loading-state">
+        <span class="loading-emoji animate-bounce">✨</span>
+        <span class="loading-emoji animate-bounce animate-delay-1">💫</span>
+        <span class="loading-emoji animate-bounce animate-delay-2">⚡</span>
+        <span class="loading-text">加载中...</span>
+      </div>
+
+      <!-- Posts Grid -->
+      <div v-else class="posts-grid">
+        <div
+          v-for="(post, index) in posts"
+          :key="post.id"
+          :class="['post-card', `post-card--${cardColors[index % cardColors.length]}`]"
+          :style="{ 
+            transform: `rotate(${(index % 3 - 1) * 0.8}deg)`,
+            animationDelay: `${index * 0.1}s`
+          }"
           @click="goDetail(post.id)"
         >
-          <!-- Card Container -->
+          <div class="card-pattern"></div>
+          
+          <!-- Type Badge -->
           <div 
-            class="h-full bg-void-light/90 backdrop-blur-md border-4 rounded-[2rem] p-6 transition-all duration-300 hover:scale-[1.02] hover:-rotate-1 z-10 relative flex flex-col"
-            :class="[
-              `border-${getAccentColor(index)}`,
-              index % 2 === 0 ? 'shadow-hard-2' : 'shadow-hard-3'
-            ]"
+            class="post-badge"
+            :style="{ background: getTypeBg(post.type), borderColor: getTypeBorder(post.type) }"
           >
-            <!-- Badge -->
-            <div 
-              class="absolute -top-4 -right-4 px-4 py-2 rounded-xl border-4 font-black text-sm uppercase transform rotate-3 shadow-sm z-20"
-              :class="getTypeStyle(post.type)"
-            >
-              {{ getTypeLabel(post.type) }}
-            </div>
+            <span class="badge-icon">{{ getTypeIcon(post.type) }}</span>
+            <span class="badge-text">{{ getTypeLabel(post.type) }}</span>
+          </div>
 
-            <!-- Header -->
-            <div class="flex items-center gap-4 mb-6 pb-4 border-b-4 border-dashed border-white/10">
-              <div class="relative">
-                <van-image 
-                  :src="post.authorAvatar || defaultAvatar" 
-                  class="w-14 h-14 rounded-full border-2 border-white"
-                  fit="cover"
-                />
-                <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-neon-green rounded-full border-2 border-void"></div>
-              </div>
-              <div>
-                <div class="font-heading font-bold text-white text-lg leading-tight">{{ post.authorName || 'MYSTERY USER' }}</div>
-                <div class="font-mono text-xs text-white/60 mt-1">{{ formatTime(post.createTime) }}</div>
-              </div>
+          <!-- Header -->
+          <div class="post-header">
+            <MaxAvatar 
+              :src="post.authorAvatar || defaultAvatar"
+              :alt="post.authorName"
+              size="md"
+              :color="cardColors[index % cardColors.length]"
+              :show-online="post.isOnline"
+            />
+            <div class="post-author">
+              <span class="author-name">{{ post.authorName || 'MYSTERY USER' }}</span>
+              <span class="post-time">{{ formatTime(post.createTime) }}</span>
             </div>
+          </div>
 
-            <!-- Content -->
-            <div class="flex-1 mb-6">
-              <h3 class="font-heading font-black text-2xl text-white mb-3 leading-tight line-clamp-2" style="text-shadow: 2px 2px 0px rgba(0,0,0,0.5)">
-                {{ post.title }}
-              </h3>
-              <p class="font-body text-white/80 text-lg leading-relaxed line-clamp-3 mb-4">
-                {{ truncate(post.content, 80) }}
-              </p>
-              
-              <!-- Images -->
-              <div class="flex gap-2 mb-4 overflow-hidden" v-if="post.images">
-                <div 
-                  v-for="(img, idx) in post.images.split(',').slice(0, 3)" 
-                  :key="idx"
-                  class="relative w-16 h-16 rounded-xl border-2 border-white/20 overflow-hidden transform hover:scale-110 transition-transform cursor-zoom-in"
-                  :style="{ transform: `rotate(${idx % 2 === 0 ? '-3deg' : '3deg'})` }"
-                >
-                  <van-image :src="img" width="100%" height="100%" fit="cover" />
-                </div>
+          <!-- Content -->
+          <div class="post-content">
+            <h3 class="post-title ellipsis-2">{{ post.title }}</h3>
+            <p class="post-text ellipsis-3">{{ post.content }}</p>
+            
+            <!-- Images -->
+            <div v-if="post.images" class="post-images">
+              <div
+                v-for="(img, idx) in post.images.split(',').slice(0, 3)"
+                :key="idx"
+                class="post-image"
+                :style="{ transform: `rotate(${idx % 2 === 0 ? '-3deg' : '3deg'})` }"
+              >
+                <img :src="img" alt="" />
               </div>
-            </div>
-
-            <!-- Footer -->
-            <div class="mt-auto pt-4 flex items-center justify-between text-sm font-bold text-white/60 group-hover:text-white transition-colors">
-              <div class="flex gap-4">
-                <span class="flex items-center gap-1"><van-icon name="eye" class="text-neon-cyan" /> {{ post.viewCount || 0 }}</span>
-                <span class="flex items-center gap-1"><van-icon name="like" class="text-neon-pink" /> {{ post.likeCount || 0 }}</span>
-              </div>
-              <div v-if="post.status === 1" class="text-neon-cyan font-black flex items-center gap-1">
-                <van-icon name="checked" /> SOLVED
+              <div v-if="post.images.split(',').length > 3" class="post-image-more">
+                +{{ post.images.split(',').length - 3 }}
               </div>
             </div>
           </div>
-          
-          <!-- Decorative Background Element behind card -->
-          <div 
-            class="absolute inset-0 rounded-[2rem] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none -z-10 blur-xl"
-            :class="`bg-${getAccentColor(index)}`"
-          ></div>
+
+          <!-- Footer -->
+          <div class="post-footer">
+            <div class="post-stats">
+              <span class="stat-item stat-item--views">
+                <span class="stat-icon">👁️</span>
+                <span class="stat-value">{{ post.viewCount || 0 }}</span>
+              </span>
+              <span class="stat-item stat-item--likes">
+                <span class="stat-icon">❤️</span>
+                <span class="stat-value">{{ post.likeCount || 0 }}</span>
+              </span>
+              <span class="stat-item stat-item--comments">
+                <span class="stat-icon">💬</span>
+                <span class="stat-value">{{ post.commentCount || 0 }}</span>
+              </span>
+            </div>
+            <MaxBadge 
+              v-if="post.status === 1" 
+              color="cyan" 
+              size="sm"
+              icon="✓"
+            >
+              SOLVED
+            </MaxBadge>
+          </div>
+
+          <!-- Decorations -->
+          <span class="card-deco card-deco--1">✨</span>
+          <span class="card-deco card-deco--2">💫</span>
         </div>
       </div>
-    </div>
 
-    <!-- 悬浮按钮 FAB -->
-    <div 
-      class="fixed right-6 bottom-28 z-50 group cursor-pointer"
-      @click="goCreate"
-    >
-      <div class="absolute inset-0 bg-neon-pink rounded-full blur-lg opacity-50 group-hover:opacity-100 animate-pulse-glow transition-opacity"></div>
-      <div class="relative w-20 h-20 bg-gradient-to-br from-neon-pink via-neon-purple to-neon-cyan rounded-full border-4 border-neon-yellow flex items-center justify-center shadow-hard-3 transition-transform group-hover:scale-110 group-active:scale-95">
-        <van-icon name="plus" class="text-3xl text-white font-black drop-shadow-md" />
+      <!-- Load More -->
+      <div v-if="hasMore && !loading" class="load-more" @click="loadMore">
+        <span class="load-more-text">LOAD MORE ↓</span>
+      </div>
+
+      <!-- Loading More -->
+      <div v-if="loading && posts.length > 0" class="loading-more">
+        <span class="loading-emoji">✨</span>
+        <span class="loading-text">加载更多...</span>
+      </div>
+
+      <!-- Finished -->
+      <div v-if="!hasMore && posts.length > 0" class="load-finished">
+        <span>🎉</span>
+        <span>已经到底啦</span>
+        <span>🎉</span>
       </div>
     </div>
 
-    <!-- Load More -->
-    <div class="py-12 text-center relative z-10" v-if="hasMore && !loading" @click="loadMore">
-      <span class="inline-block px-8 py-3 rounded-full border-2 border-white/20 text-white/60 font-heading font-bold cursor-pointer hover:bg-white/10 hover:border-white transition-all">
-        LOAD MORE ↓
-      </span>
-    </div>
+    <!-- FAB Button -->
+    <button class="fab-button" @click="goCreate">
+      <span class="fab-glow"></span>
+      <span class="fab-icon">+</span>
+    </button>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { getPostList, POST_TYPES } from '@/api/circle'
-import { showToast } from 'vant'
+import { MaxButton, MaxBadge, MaxAvatar, FloatingDecorations, showMaxToast } from '@/components/ui'
 
 const router = useRouter()
 const defaultAvatar = 'https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg'
+
+// Constants
+const tabColors = ['#FF3AF2', '#00F5D4', '#FFE600', '#FF6B35', '#7B2FFF']
+const cardColors = ['pink', 'cyan', 'yellow', 'orange', 'purple']
 
 const tabs = [
   { value: '', label: 'ALL', icon: '🔥' },
@@ -184,6 +203,7 @@ const tabs = [
   { value: 'EXPERIENCE', label: 'TIPS', icon: '💡' }
 ]
 
+// State
 const activeTab = ref('')
 const posts = ref([])
 const loading = ref(false)
@@ -193,37 +213,43 @@ const size = 10
 
 const hasMore = computed(() => posts.value.length < total.value)
 
-// Design System Helpers
-const accents = ['neon-pink', 'neon-cyan', 'neon-yellow', 'neon-orange', 'neon-purple']
-
-const getAccentColor = (index) => {
-  return accents[index % accents.length]
+// Type helpers
+const typeConfig = {
+  'LOST_FOUND': { icon: '🔍', label: 'LOST', bg: '#00F5D4', border: '#0D0D1A' },
+  'WARNING': { icon: '⚠️', label: 'ALERT', bg: '#FF6B35', border: '#0D0D1A' },
+  'EXPERIENCE': { icon: '💡', label: 'TIPS', bg: '#7B2FFF', border: '#FFFFFF' }
 }
 
-const getTypeStyle = (type) => {
-  const styles = {
-    'LOST_FOUND': 'bg-neon-cyan text-void border-void',
-    'WARNING': 'bg-neon-orange text-void border-void',
-    'EXPERIENCE': 'bg-neon-purple text-white border-white',
-    // Default fallback
-    'default': 'bg-neon-pink text-white border-white'
-  }
-  return styles[type] || styles['default']
+function getTypeIcon(type) {
+  return typeConfig[type]?.icon || '📝'
 }
 
-const bgPattern = {
-  backgroundImage: `radial-gradient(circle, #FF3AF2 1px, transparent 1px)`,
-  backgroundSize: '30px 30px'
+function getTypeLabel(type) {
+  return typeConfig[type]?.label || POST_TYPES[type]?.label || type
 }
 
-const switchTab = (type) => {
-  activeTab.value = type
-  page.value = 1
-  posts.value = []
-  fetchPosts()
+function getTypeBg(type) {
+  return typeConfig[type]?.bg || '#FF3AF2'
 }
 
-const fetchPosts = async () => {
+function getTypeBorder(type) {
+  return typeConfig[type]?.border || '#FFFFFF'
+}
+
+function formatTime(time) {
+  if (!time) return ''
+  const date = new Date(time)
+  const now = new Date()
+  const diff = now - date
+  if (diff < 60000) return 'JUST NOW'
+  if (diff < 3600000) return Math.floor(diff / 60000) + ' MIN AGO'
+  if (diff < 86400000) return Math.floor(diff / 3600000) + ' HRS AGO'
+  if (diff < 604800000) return Math.floor(diff / 86400000) + ' DAYS AGO'
+  return date.toLocaleDateString()
+}
+
+// API
+async function fetchPosts() {
   loading.value = true
   try {
     const res = await getPostList({
@@ -240,46 +266,32 @@ const fetchPosts = async () => {
       total.value = res.total
     }
   } catch (e) {
-    showToast('加载失败')
+    showMaxToast({ message: '加载失败', type: 'error' })
   } finally {
     loading.value = false
   }
 }
 
-const loadMore = () => {
-  if (hasMore.value) {
+function switchTab(type) {
+  activeTab.value = type
+  page.value = 1
+  posts.value = []
+  fetchPosts()
+}
+
+function loadMore() {
+  if (hasMore.value && !loading.value) {
     page.value++
     fetchPosts()
   }
 }
 
-const goDetail = (id) => {
+function goDetail(id) {
   router.push(`/circle/${id}`)
 }
 
-const goCreate = () => {
+function goCreate() {
   router.push('/circle/create')
-}
-
-const getTypeLabel = (type) => {
-  return POST_TYPES[type]?.label || type
-}
-
-const formatTime = (time) => {
-  if (!time) return ''
-  const date = new Date(time)
-  const now = new Date()
-  const diff = now - date
-  if (diff < 60000) return 'JUST NOW'
-  if (diff < 3600000) return Math.floor(diff / 60000) + ' MIN AGO'
-  if (diff < 86400000) return Math.floor(diff / 3600000) + ' HRS AGO'
-  if (diff < 604800000) return Math.floor(diff / 86400000) + ' DAYS AGO'
-  return date.toLocaleDateString()
-}
-
-const truncate = (text, length) => {
-  if (!text) return ''
-  return text.length > length ? text.slice(0, length) + '...' : text
 }
 
 onMounted(() => {
@@ -287,13 +299,566 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
-/* Custom Scrollbar hide */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+<style lang="scss" scoped>
+.circle-page {
+  min-height: 100vh;
+  padding-bottom: 100px;
+  position: relative;
+  overflow-x: hidden;
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+// Backdrop
+.page-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba($accent-1, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba($accent-2, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba($accent-5, 0.1) 0%, transparent 60%),
+    $void;
+  z-index: -2;
+}
+
+.pattern-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  @include pattern-dots($accent-1, 30px);
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bg-text {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  font-family: $font-heading;
+  font-size: 15vw;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: rgba($accent-5, 0.06);
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+// Header
+.circle-header {
+  position: relative;
+  text-align: center;
+  padding: $space-16 $space-4 $space-8;
+  padding-top: calc($space-16 + env(safe-area-inset-top));
+  z-index: 10;
+
+  .header-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    @include pattern-stripes($accent-3, 45deg);
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  h1 {
+    margin: 0 0 $space-6;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.header-tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: $space-3;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.tagline-badge {
+  padding: $space-2 $space-4;
+  background: rgba($void-light, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid $accent-2;
+  border-radius: $radius-full;
+  font-family: $font-heading;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $accent-2;
+  transform: rotate(-2deg);
+}
+
+.tagline-divider {
+  color: rgba($foreground, 0.3);
+  font-size: $text-2xl;
+}
+
+// Tabs
+.tabs-container {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: $space-4;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tabs-scroll {
+  display: flex;
+  gap: $space-4;
+  min-width: max-content;
+  padding: $space-2;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-4 $space-6;
+  background: rgba($void-light, 0.8);
+  backdrop-filter: blur(10px);
+  border: $border-base solid var(--tab-color);
+  border-radius: $radius-full;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 4px 4px 0 rgba($void, 0.5);
+
+  .tab-icon {
+    font-size: $text-2xl;
+    transition: transform 0.3s ease;
+  }
+
+  .tab-label {
+    font-family: $font-heading;
+    font-size: $text-base;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $foreground;
+  }
+
+  &:hover {
+    transform: translateY(-2px) rotate(0deg) !important;
+    box-shadow: 6px 6px 0 rgba($void, 0.5);
+
+    .tab-icon {
+      animation: bounce-subtle 0.5s ease;
+    }
+  }
+
+  &--active {
+    background: $foreground;
+    color: $void;
+    box-shadow: 4px 4px 0 $void;
+
+    .tab-label {
+      color: $void;
+    }
+  }
+}
+
+// Posts Container
+.posts-container {
+  padding: 0 $space-4;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+// Empty State
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $space-16 $space-6;
+  background: rgba($void-light, 0.5);
+  backdrop-filter: blur(10px);
+  border: $border-base dashed $accent-5;
+  border-radius: $radius-3xl;
+  text-align: center;
+
+  .empty-icon {
+    font-size: 100px;
+    margin-bottom: $space-6;
+  }
+
+  .empty-title {
+    font-family: $font-heading;
+    font-size: $text-2xl;
+    font-weight: 800;
+    color: $foreground;
+    @include text-shadow('md');
+    margin: 0 0 $space-2;
+  }
+
+  .empty-text {
+    color: rgba($foreground, 0.6);
+    margin-bottom: $space-6;
+  }
+}
+
+// Loading State
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $space-16;
+  gap: $space-3;
+
+  .loading-emoji {
+    font-size: $text-3xl;
+  }
+
+  .loading-text {
+    font-family: $font-heading;
+    font-weight: 700;
+    color: rgba($foreground, 0.6);
+    text-transform: uppercase;
+  }
+}
+
+// Posts Grid
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: $space-8;
+  padding: $space-4 0;
+
+  @media (min-width: 768px) {
+    gap: $space-12;
+  }
+}
+
+// Post Card
+.post-card {
+  position: relative;
+  background: rgba($void-light, 0.9);
+  backdrop-filter: blur(12px);
+  border: $border-base solid;
+  border-radius: $radius-3xl;
+  padding: $space-6;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: slideUp 0.5s ease forwards;
+  opacity: 0;
+  overflow: hidden;
+
+  &:nth-child(odd) {
+    @media (min-width: 768px) {
+      margin-top: $space-12;
+    }
+  }
+
+  .card-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    @include pattern-dots($accent-2, 20px);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .card-deco {
+    position: absolute;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+
+    &--1 { top: -10px; right: 30px; font-size: 20px; }
+    &--2 { bottom: -10px; left: 20px; font-size: 16px; }
+  }
+
+  &:hover {
+    transform: scale(1.02) rotate(0deg) !important;
+
+    .card-deco { opacity: 1; }
+  }
+
+  // Color variants
+  &--pink { border-color: $accent-1; box-shadow: 6px 6px 0 $accent-3, 12px 12px 0 $accent-5; }
+  &--cyan { border-color: $accent-2; box-shadow: 6px 6px 0 $accent-4, 12px 12px 0 $accent-1; }
+  &--yellow { border-color: $accent-3; box-shadow: 6px 6px 0 $accent-1, 12px 12px 0 $accent-5; }
+  &--orange { border-color: $accent-4; box-shadow: 6px 6px 0 $accent-2, 12px 12px 0 $accent-5; }
+  &--purple { border-color: $accent-5; box-shadow: 6px 6px 0 $accent-1, 12px 12px 0 $accent-2; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.post-badge {
+  position: absolute;
+  top: -$space-3;
+  right: -$space-3;
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-2 $space-3;
+  border: 3px solid;
+  border-radius: $radius-lg;
+  font-family: $font-heading;
+  font-size: $text-xs;
+  font-weight: 800;
+  text-transform: uppercase;
+  transform: rotate(5deg);
+  z-index: 10;
+
+  .badge-icon { font-size: $text-sm; }
+  .badge-text { color: $void; }
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  padding-bottom: $space-4;
+  margin-bottom: $space-4;
+  border-bottom: 3px dashed rgba($foreground, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.post-author {
+  display: flex;
+  flex-direction: column;
+
+  .author-name {
+    font-family: $font-heading;
+    font-size: $text-base;
+    font-weight: 700;
+    color: $foreground;
+  }
+
+  .post-time {
+    font-size: $text-xs;
+    color: rgba($foreground, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+.post-content {
+  position: relative;
+  z-index: 1;
+  margin-bottom: $space-4;
+}
+
+.post-title {
+  font-family: $font-heading;
+  font-size: $text-xl;
+  font-weight: 800;
+  color: $foreground;
+  text-transform: uppercase;
+  margin: 0 0 $space-2;
+  @include text-shadow('xs');
+}
+
+.post-text {
+  font-size: $text-base;
+  color: rgba($foreground, 0.8);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.post-images {
+  display: flex;
+  gap: $space-2;
+  margin-top: $space-4;
+}
+
+.post-image {
+  width: 60px;
+  height: 60px;
+  border-radius: $radius-lg;
+  border: 2px solid rgba($foreground, 0.2);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    z-index: 10;
+  }
+}
+
+.post-image-more {
+  width: 60px;
+  height: 60px;
+  border-radius: $radius-lg;
+  border: 2px solid $accent-5;
+  background: rgba($accent-5, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-heading;
+  font-weight: 800;
+  color: $accent-5;
+}
+
+.post-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $space-4;
+  position: relative;
+  z-index: 1;
+}
+
+.post-stats {
+  display: flex;
+  gap: $space-4;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $text-sm;
+  font-weight: 600;
+
+  .stat-icon { font-size: $text-base; }
+  .stat-value { color: rgba($foreground, 0.6); }
+
+  &--views .stat-value { color: $accent-2; }
+  &--likes .stat-value { color: $accent-1; }
+  &--comments .stat-value { color: $accent-5; }
+}
+
+// Load More
+.load-more {
+  text-align: center;
+  padding: $space-8;
+  cursor: pointer;
+
+  .load-more-text {
+    display: inline-block;
+    padding: $space-3 $space-6;
+    background: transparent;
+    border: 2px solid rgba($foreground, 0.2);
+    border-radius: $radius-full;
+    font-family: $font-heading;
+    font-size: $text-sm;
+    font-weight: 700;
+    color: rgba($foreground, 0.6);
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: $accent-1;
+      color: $accent-1;
+      background: rgba($accent-1, 0.1);
+    }
+  }
+}
+
+.loading-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-6;
+
+  .loading-emoji {
+    font-size: $text-xl;
+    animation: bounce 0.8s ease-in-out infinite;
+  }
+
+  .loading-text {
+    font-family: $font-heading;
+    font-weight: 700;
+    color: rgba($foreground, 0.6);
+  }
+}
+
+.load-finished {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-3;
+  padding: $space-6;
+  font-family: $font-heading;
+  font-size: $text-sm;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba($foreground, 0.4);
+}
+
+// FAB Button
+.fab-button {
+  position: fixed;
+  right: $space-6;
+  bottom: 100px;
+  width: 72px;
+  height: 72px;
+  background: $gradient-neon;
+  background-size: 200% auto;
+  border: $border-base solid $accent-3;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+  box-shadow: $shadow-hard-sm, $glow-multi;
+  animation: pulse-glow 3s ease-in-out infinite;
+
+  .fab-glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: $gradient-neon;
+    border-radius: 50%;
+    opacity: 0.4;
+    filter: blur(15px);
+    z-index: -1;
+  }
+
+  .fab-icon {
+    font-size: 36px;
+    font-weight: 300;
+    color: $foreground;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: $shadow-hard-lg, $glow-lg;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+// Animations
+.animate-bounce {
+  animation: bounce 0.8s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 </style>

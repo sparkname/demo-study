@@ -3,43 +3,53 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 
-// Vant 组件
+// Vant components (still needed for some features)
 import {
   ConfigProvider,
   Toast,
   Dialog,
   Notify,
-  Lazyload
+  Lazyload,
+  Loading
 } from 'vant'
 import 'vant/lib/index.css'
 
-// 全局样式
+// Global styles (Maximalism Design System)
 import '@/styles/tailwind.css'
 import '@/styles/global.scss'
 
 const app = createApp(App)
 
-// Pinia 状态管理
+// Pinia state management
 app.use(createPinia())
 
-// 路由
+// Router
 app.use(router)
 
-// Vant 全局配置
+// Vant global config (still used for dialogs and toasts as fallback)
 app.use(ConfigProvider)
 app.use(Toast)
 app.use(Dialog)
 app.use(Notify)
+app.use(Loading)
 app.use(Lazyload, {
   lazyComponent: true,
   loading: '/images/placeholder.png',
   error: '/images/error.png'
 })
 
-// 全局错误处理
+// Global error handler
 app.config.errorHandler = (err, vm, info) => {
   console.error('Global Error:', err, info)
-  Toast.fail('系统开小差了')
+  // Use native alert as fallback if Toast is not available
+  if (Toast && Toast.fail) {
+    Toast.fail('系统开小差了')
+  }
+}
+
+// Performance metrics (optional)
+if (import.meta.env.DEV) {
+  app.config.performance = true
 }
 
 app.mount('#app')

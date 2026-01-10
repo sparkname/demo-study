@@ -199,12 +199,12 @@ function getRelativeTime(date) {
 .task-card {
   padding: 16px;
   margin: 12px 16px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba($void-light, 0.85);
   backdrop-filter: blur(10px);
   border-radius: 20px;
   box-shadow: $shadow-sm;
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba($foreground, 0.2);
   position: relative;
   overflow: hidden;
   
@@ -212,7 +212,7 @@ function getRelativeTime(date) {
   &:hover {
     transform: translateY(-4px);
     box-shadow: $shadow-md;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba($void-light, 0.95);
   }
 
   &:active {

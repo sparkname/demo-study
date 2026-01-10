@@ -340,8 +340,19 @@ onMounted(() => {
 <style lang="scss" scoped>
 .order-detail-page {
   min-height: 100vh;
-  background: $bg-color;
-  padding-bottom: 80px;
+  background: $void;
+  padding-bottom: 90px;
+  position: relative;
+  
+  // Background Pattern
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    @include pattern-dots($accent-5, 20px);
+    opacity: 0.05;
+    pointer-events: none;
+  }
 }
 
 .page-loading {
@@ -351,91 +362,123 @@ onMounted(() => {
 }
 
 .status-header {
-  padding: 32px 20px;
+  padding: 40px 20px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  
+  // Dynamic Pattern Overlay
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    @include pattern-stripes(rgba(255,255,255,0.1), 45deg);
+    opacity: 0.2;
+  }
   
   &.status-IN_PROGRESS {
-    background: linear-gradient(135deg, $primary-color 0%, $primary-light 100%);
+    background: linear-gradient(135deg, $accent-5, $accent-1);
   }
   
   &.status-COMPLETED {
-    background: linear-gradient(135deg, $success-dark 0%, $success-color 100%);
+    background: linear-gradient(135deg, $accent-2, darken($accent-2, 20%));
   }
   
   &.status-CANCELLED {
-    background: linear-gradient(135deg, #999 0%, #ccc 100%);
+    background: linear-gradient(135deg, #666, #333);
   }
   
   .status-icon {
-    font-size: 48px;
+    font-size: 56px;
     margin-bottom: 12px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    animation: float 3s ease-in-out infinite;
   }
   
   .status-text {
-    font-size: 22px;
+    font-family: $font-heading;
+    font-size: 28px;
     color: #fff;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
   }
   
   .status-hint {
-    font-size: 13px;
+    font-size: 14px;
     color: rgba(255,255,255,0.9);
+    font-weight: 500;
   }
 }
 
 .info-card {
-  margin: 12px 16px;
-  padding: 16px;
-  background: #fff;
-  border-radius: $radius-lg;
+  margin: 16px;
+  padding: 20px;
+  background: rgba($void-light, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba($foreground, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+  
+  &:active {
+    transform: scale(0.98);
+  }
   
   .card-header-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     padding-bottom: 12px;
-    border-bottom: 1px solid $border-color;
+    border-bottom: 1px solid rgba($foreground, 0.1);
     
     .card-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: $text-primary;
+      font-size: 16px;
+      font-weight: 700;
+      color: $accent-3;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
       margin: 0;
-      padding: 0;
-      border: none;
     }
     
     .view-detail-btn {
       font-size: 13px;
-      color: $primary-color;
+      color: $accent-2;
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
+      font-weight: 600;
     }
   }
   
   .task-info {
-    margin-bottom: 16px;
+    margin-bottom: 20px;
     
     h4 {
-      font-size: 16px;
-      color: $text-primary;
+      font-size: 18px;
+      color: $foreground;
       margin-bottom: 8px;
+      font-weight: 600;
+      line-height: 1.4;
     }
     
     p {
-      font-size: 14px;
-      color: $text-secondary;
-      line-height: 1.5;
+      font-size: 15px;
+      color: rgba($foreground, 0.7);
+      line-height: 1.6;
     }
     
     .task-images {
       display: flex;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 12px;
+      margin-top: 16px;
       overflow-x: auto;
+      padding-bottom: 4px;
       
       &::-webkit-scrollbar { display: none; }
     }
@@ -445,19 +488,20 @@ onMounted(() => {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 12px;
-    border-top: 1px solid $border-color;
+    padding-top: 16px;
+    border-top: 1px dashed rgba($foreground, 0.2);
     
     .label {
-      color: $text-secondary;
+      color: rgba($foreground, 0.6);
       font-size: 14px;
     }
     
     .bounty {
       font-family: $font-family-number;
-      font-size: 20px;
+      font-size: 24px;
       font-weight: 700;
-      color: $bounty-color;
+      color: $accent-3;
+      text-shadow: 0 0 10px rgba($accent-3, 0.4);
     }
   }
   
@@ -467,49 +511,60 @@ onMounted(() => {
     
     .info {
       flex: 1;
-      margin-left: 12px;
+      margin-left: 16px;
       
       .name {
-        font-size: 16px;
-        font-weight: 600;
-        color: $text-primary;
-        margin-bottom: 4px;
+        font-size: 17px;
+        font-weight: 700;
+        color: $foreground;
+        margin-bottom: 6px;
       }
       
       .phone {
-        font-size: 13px;
-        color: $text-secondary;
+        font-size: 14px;
+        color: $accent-2;
+        font-family: $font-number;
       }
     }
   }
 }
 
 .step-icon {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 14px;
+  background: rgba($foreground, 0.1);
+  color: rgba($foreground, 0.5);
+  transition: all 0.3s;
   
   &.active {
-    background: $primary-color;
-    color: #fff;
+    background: $accent-2;
+    color: $void;
+    box-shadow: 0 0 10px rgba($accent-2, 0.5);
+    transform: scale(1.1);
   }
 }
 
 :deep(.van-step__title) {
   h4 {
-    font-size: 14px;
-    color: $text-primary;
-    margin-bottom: 4px;
+    font-size: 15px;
+    color: $foreground;
+    margin-bottom: 6px;
+    font-weight: 600;
   }
   
   p {
-    font-size: 12px;
-    color: $text-secondary;
+    font-size: 13px;
+    color: rgba($foreground, 0.6);
   }
+}
+
+:deep(.van-step__line) {
+  background-color: rgba($foreground, 0.1);
 }
 
 .action-bar {
@@ -518,25 +573,50 @@ onMounted(() => {
   right: 0;
   bottom: 0;
   display: flex;
-  gap: 12px;
-  padding: 12px 16px;
-  background: #fff;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  gap: 16px;
+  padding: 16px 20px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  background: rgba($void-light, 0.9);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba($foreground, 0.1);
+  z-index: 100;
   
   .van-button {
     flex: 1;
-    height: 44px;
+    height: 48px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    
+    &--plain {
+      background: rgba($foreground, 0.1);
+      color: $foreground;
+      border: 1px solid rgba($foreground, 0.2);
+    }
+    
+    &--primary {
+      background: linear-gradient(135deg, $accent-1, $accent-5);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba($accent-1, 0.4);
+    }
   }
 }
 
 .complete-dialog-content {
-  padding: 16px;
+  padding: 20px;
+  text-align: center;
   
   p {
-    font-size: 14px;
-    color: $text-secondary;
+    font-size: 15px;
+    color: #333; // Vant dialog background is white by default
     line-height: 1.6;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
   }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 </style>
